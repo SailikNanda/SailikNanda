@@ -130,8 +130,8 @@ def render_collector_card(
         (682, 314, streak_text, "DAY STREAK", "url(#statMint)"),
     ]
     stats_svg = "".join(
-        f'<g>'
-        f'<rect x="{tx}" y="{ty}" width="188" height="86" rx="13" fill="url(#tileBg)" stroke="#1f2438" stroke-width="1.2"/>'
+        f'<g class="stat-tile">'
+        f'<rect class="stat-tile-bg" x="{tx}" y="{ty}" width="188" height="86" rx="13" fill="url(#tileBg)" stroke="#1f2438" stroke-width="1.2"/>'
         f'<text x="{tx + 21}" y="{ty + 42}" font-size="31" font-weight="500" fill="{grad}" letter-spacing="-0.6">{esc(val)}</text>'
         f'<text x="{tx + 21}" y="{ty + 66}" font-size="11" font-weight="500" fill="#7c879c" letter-spacing="1.45">{label}</text>'
         f"</g>"
@@ -145,6 +145,31 @@ def render_collector_card(
     )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="456" viewBox="0 0 960 456" fill="none" role="img" aria-label="{esc(name)} GitHub Collector's Edition Profile Card">
+  <style>
+    .holo-card-anim {{
+      transform-box: view-box;
+      transform-origin: 240px 228px;
+      animation: holoFloat 5.2s ease-in-out infinite;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }}
+    .holo-card-anim:hover {{
+      animation-play-state: paused;
+      transform: translateY(-11px) translateX(4px) rotate(-1.6deg) scale(1.032);
+    }}
+    .stat-tile-bg {{
+      transition: stroke 180ms ease;
+    }}
+    .stat-tile:hover .stat-tile-bg {{
+      stroke: #38d2e2;
+    }}
+    @keyframes holoFloat {{
+      0%, 100% {{ transform: translateY(0px) rotate(0deg); }}
+      50% {{ transform: translateY(-6px) rotate(-0.7deg); }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .holo-card-anim {{ animation: none !important; }}
+    }}
+  </style>
   <defs>
     <linearGradient id="outerBg" x1="0" y1="0" x2="960" y2="456" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#08090f"/>
@@ -212,6 +237,7 @@ def render_collector_card(
       <stop offset="100%" stop-color="#5ae896"/>
     </linearGradient>
     <clipPath id="holoFrameClip"><rect x="56" y="38" width="368" height="380" rx="22"/></clipPath>
+    <clipPath id="innerCardClip"><rect x="63" y="45" width="354" height="366" rx="16"/></clipPath>
     <clipPath id="photoClip"><rect x="79" y="96" width="322" height="184" rx="10"/></clipPath>
     <filter id="cardShadow" x="30" y="18" width="420" height="420" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
       <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.55"/>
@@ -219,26 +245,28 @@ def render_collector_card(
   </defs>
   <rect x="0" y="0" width="960" height="456" rx="26" fill="url(#outerBg)"/>
   <g transform="rotate(1.1 240 228)" filter="url(#cardShadow)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif">
-    <g clip-path="url(#holoFrameClip)">
-      <rect x="56" y="38" width="368" height="380" fill="url(#holoBase)"/>
-      <rect x="56" y="38" width="368" height="380" fill="url(#holoTopLeft)"/>
-      <rect x="56" y="38" width="368" height="380" fill="url(#holoTopRight)"/>
-      <rect x="56" y="38" width="368" height="380" fill="url(#holoBottomLeft)"/>
-      <rect x="56" y="38" width="368" height="380" fill="url(#holoBottomRight)"/>
+    <g class="holo-card-anim">
+      <g clip-path="url(#holoFrameClip)">
+        <rect x="56" y="38" width="368" height="380" fill="url(#holoBase)"/>
+        <rect x="56" y="38" width="368" height="380" fill="url(#holoTopLeft)"/>
+        <rect x="56" y="38" width="368" height="380" fill="url(#holoTopRight)"/>
+        <rect x="56" y="38" width="368" height="380" fill="url(#holoBottomLeft)"/>
+        <rect x="56" y="38" width="368" height="380" fill="url(#holoBottomRight)"/>
+      </g>
+      <rect x="63" y="45" width="354" height="366" rx="16" fill="url(#innerCardBg)"/>
+      <rect x="63" y="45" width="354" height="366" rx="16" fill="url(#foilSheen)" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+      <text x="79" y="80" font-size="24" font-weight="600" fill="#ffffff" letter-spacing="-0.4">{esc(name)}</text>
+      <g transform="translate({star_x:.1f}, 66.5)">
+        <path d="M6.2 0.5L7.9 4.25L12 4.7L8.9 7.45L9.75 11.5L6.2 9.45L2.65 11.5L3.5 7.45L0.4 4.7L4.5 4.25L6.2 0.5Z" fill="#f5c542"/>
+      </g>
+      <text x="401" y="78" text-anchor="end" font-size="15.5" font-weight="600" fill="#f5c542" letter-spacing="-0.2">{esc(stars_text)}</text>
+      <image x="79" y="83" width="322" height="232" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" href="{avatar_data_uri}" xlink:href="{avatar_data_uri}"/>
+      <rect x="79" y="96" width="322" height="184" rx="10" fill="url(#photoGlaze)"/>
+      <rect x="79" y="96" width="322" height="184" rx="10" fill="url(#photoVignette)"/>
+      <rect x="79.5" y="96.5" width="321" height="183" rx="9.5" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+      <text x="79" y="303" font-size="11" font-weight="600" fill="#7c96bc" letter-spacing="1.35">{esc(meta_line)}</text>
+      {''.join(lang_rows)}
     </g>
-    <rect x="63" y="45" width="354" height="366" rx="16" fill="url(#innerCardBg)"/>
-    <rect x="63" y="45" width="354" height="366" rx="16" fill="url(#foilSheen)" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
-    <text x="79" y="80" font-size="24" font-weight="600" fill="#ffffff" letter-spacing="-0.4">{esc(name)}</text>
-    <g transform="translate({star_x:.1f}, 66.5)">
-      <path d="M6.2 0.5L7.9 4.25L12 4.7L8.9 7.45L9.75 11.5L6.2 9.45L2.65 11.5L3.5 7.45L0.4 4.7L4.5 4.25L6.2 0.5Z" fill="#f5c542"/>
-    </g>
-    <text x="401" y="78" text-anchor="end" font-size="15.5" font-weight="600" fill="#f5c542" letter-spacing="-0.2">{esc(stars_text)}</text>
-    <image x="79" y="83" width="322" height="232" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" href="{avatar_data_uri}" xlink:href="{avatar_data_uri}"/>
-    <rect x="79" y="96" width="322" height="184" rx="10" fill="url(#photoGlaze)"/>
-    <rect x="79" y="96" width="322" height="184" rx="10" fill="url(#photoVignette)"/>
-    <rect x="79.5" y="96.5" width="321" height="183" rx="9.5" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
-    <text x="79" y="303" font-size="11" font-weight="600" fill="#7c96bc" letter-spacing="1.35">{esc(meta_line)}</text>
-    {''.join(lang_rows)}
   </g>
   <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif">
     <text x="478" y="92" font-size="11.5" font-weight="600" fill="#7ba3c7" letter-spacing="2.2">{esc(edition_line)}</text>
@@ -250,13 +278,161 @@ def render_collector_card(
 </svg>'''
 
 
+def format_compact_contributions(total):
+    safe = max(0, int(round(total)))
+    if safe >= 1_000_000:
+        return f"{safe / 1_000_000:.1f}".rstrip("0").rstrip(".") + "M"
+    if safe >= 1_000:
+        return f"{safe / 1_000:.1f}".rstrip("0").rstrip(".") + "K"
+    return f"{safe:,}"
+
+
+def get_tower_palette(count, busiest_day):
+    if count <= 0:
+        return ("#1d6c6d", "#175a5c", "#124a4c")
+    ratio = count / max(busiest_day, 20)
+    if ratio >= 0.42 or count >= 55:
+        return ("#c9faf2", "#97e3d8", "#5ebfb3")
+    if ratio >= 0.16 or count >= 22:
+        return ("#8beae0", "#67d1c4", "#3ea89c")
+    if ratio >= 0.05 or count >= 7:
+        return ("#5ad9c7", "#3fbcae", "#269186")
+    return ("#3ec2b2", "#2da597", "#1c7c73")
+
+
+def render_city_card(
+    weeks_matrix,
+    handle="@sailiknanda",
+    title="CONTRIBUTION CITY",
+    subtitle="contributions in the last year",
+    attribution="3D view: github-profile-3d-contrib (MIT)",
+    footer_label="github.com/SailikNanda",
+    max_tower_height=158,
+):
+    total = sum(max(0, int(v)) for col in weeks_matrix for v in col)
+    active_days = sum(1 for col in weeks_matrix for v in col if v > 0)
+    busiest_day = max((int(v) for col in weeks_matrix for v in col), default=0)
+    compact_total = format_compact_contributions(total)
+
+    week_count = len(weeks_matrix)
+    first_active_week = next((i for i, col in enumerate(weeks_matrix) if any(v > 0 for v in col)), 0)
+    active_span = max(1, week_count - 1 - first_active_week)
+
+    ux, uy = 9.45, 5.45
+    vx, vy = -9.45, 5.45
+    origin_x, origin_y = 358.0, 66.0
+    denom = max(busiest_day, 20) ** 0.84
+    empty_top, empty_right, empty_left = get_tower_palette(0, busiest_day)
+
+    def fmt_pts(pts):
+        return " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+
+    cells = []
+    clip_defs = []
+    for w, col in enumerate(weeks_matrix):
+        for d in range(7):
+            count = max(0, int(col[d])) if d < len(col) else 0
+            tx = origin_x + w * ux + d * vx
+            ty = origin_y + w * uy + d * vy
+            rx, ry = tx + ux, ty + uy
+            bx, by = tx + ux + vx, ty + uy + vy
+            lx, ly = tx + vx, ty + vy
+
+            slab = 3.5
+            cells.append(
+                f'<polygon points="{fmt_pts([(tx, ty), (rx, ry), (bx, by), (lx, ly)])}" fill="{empty_top}" stroke="#0b3d3f" stroke-width="0.6" stroke-linejoin="round"/>'
+            )
+            cells.append(
+                f'<polygon points="{fmt_pts([(lx, ly), (bx, by), (bx, by + slab), (lx, ly + slab)])}" fill="{empty_left}" stroke="#0b3d3f" stroke-width="0.5" stroke-linejoin="round"/>'
+            )
+            cells.append(
+                f'<polygon points="{fmt_pts([(bx, by), (rx, ry), (rx, ry + slab), (bx, by + slab)])}" fill="{empty_right}" stroke="#0b3d3f" stroke-width="0.5" stroke-linejoin="round"/>'
+            )
+
+            if count > 0:
+                top_c, right_c, left_c = get_tower_palette(count, busiest_day)
+                h = 7.0 + ((count ** 0.84) / denom) * max_tower_height
+                base_drop = 3.5
+                wave_progress = max(0, w - first_active_week) / active_span
+                delay_ms = round(110 + wave_progress * 1100 + d * 28)
+                clip_id = f"bc-{w}-{d}"
+                clip_defs.append(
+                    f'<clipPath id="{clip_id}"><polygon points="{fmt_pts([(lx - 0.8, ty - h - 8), (rx + 0.8, ty - h - 8), (rx + 0.8, ry + base_drop + 0.6), (bx, by + base_drop + 0.6), (lx - 0.8, ly + base_drop + 0.6)])}"/></clipPath>'
+                )
+                tower = (
+                    f'<polygon points="{fmt_pts([(lx, ly - h), (bx, by - h), (bx, by + base_drop), (lx, ly + base_drop)])}" fill="{left_c}" stroke="#0e484a" stroke-width="0.45" stroke-linejoin="round"/>'
+                    f'<polygon points="{fmt_pts([(bx, by - h), (rx, ry - h), (rx, ry + base_drop), (bx, by + base_drop)])}" fill="{right_c}" stroke="#0e484a" stroke-width="0.45" stroke-linejoin="round"/>'
+                    f'<polygon points="{fmt_pts([(tx, ty - h), (rx, ry - h), (bx, by - h), (lx, ly - h)])}" fill="{top_c}" stroke="#0e484a" stroke-width="0.45" stroke-linejoin="round"/>'
+                )
+                cells.append(
+                    f'<g clip-path="url(#{clip_id})"><g class="city-bldg" style="--rise-y:{h:.1f}px;animation-delay:{delay_ms}ms">{tower}</g></g>'
+                )
+
+    attr_svg = (
+        f'<text x="36" y="440" font-size="11.5" font-weight="400" fill="#5da69d" letter-spacing="0.1">{esc(attribution)}</text>'
+        if attribution
+        else ""
+    )
+    footer_svg = (
+        f'<text x="924" y="442" text-anchor="end" font-size="11.5" font-weight="400" fill="#6ab4aa" letter-spacing="0.15">{esc(footer_label)}</text>'
+        if footer_label
+        else ""
+    )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="464" viewBox="0 0 960 464" fill="none" role="img" aria-label="{esc(handle)} Contribution City — {total:,} contributions in the last year">
+  <style>
+    .city-bldg {{
+      animation: cityRise 920ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }}
+    @keyframes cityRise {{
+      0% {{ transform: translateY(var(--rise-y)); }}
+      100% {{ transform: translateY(0px); }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .city-bldg {{ animation: none !important; transform: none !important; }}
+    }}
+  </style>
+  <defs>
+    <linearGradient id="cityCardBg" x1="0" y1="0" x2="960" y2="464" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#093638"/>
+      <stop offset="52%" stop-color="#0e4b4c"/>
+      <stop offset="100%" stop-color="#145a59"/>
+    </linearGradient>
+    <radialGradient id="cityGlow" cx="720" cy="240" r="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3cd8c4" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0e4b4c" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cityOuterClip"><rect x="0" y="0" width="960" height="464" rx="24"/></clipPath>
+    {''.join(clip_defs)}
+  </defs>
+  <g clip-path="url(#cityOuterClip)">
+    <rect x="0" y="0" width="960" height="464" rx="24" fill="url(#cityCardBg)"/>
+    <rect x="0" y="0" width="960" height="464" rx="24" fill="url(#cityGlow)"/>
+    <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif">
+      <text x="36" y="58" font-size="13" font-weight="600" fill="#7ee0d0" letter-spacing="1.85">{esc(title)}</text>
+      <text x="36" y="101" font-size="38" font-weight="700" fill="#ffffff" letter-spacing="-0.8">{esc(compact_total)}</text>
+      <text x="36" y="124" font-size="13.5" font-weight="400" fill="#8ad5ca">{esc(subtitle)}</text>
+      <text x="36" y="162" font-size="13.5" font-weight="400" fill="#9de1d6">{active_days} active days</text>
+      <text x="36" y="184" font-size="13.5" font-weight="400" fill="#9de1d6">Busiest day: {busiest_day}</text>
+      <text x="36" y="420" font-size="12.5" font-weight="500" fill="#79c2b8">{esc(handle)}</text>
+      {attr_svg}
+      {footer_svg}
+    </g>
+    <g>
+      {''.join(cells)}
+    </g>
+  </g>
+  <rect x="0.75" y="0.75" width="958.5" height="462.5" rx="23.25" stroke="#1f706f" stroke-opacity="0.7" stroke-width="1.5"/>
+</svg>'''
+
+
 def main():
     token = os.environ.get("PROFILE_TOKEN") or os.environ.get("GITHUB_TOKEN")
     out = Path("assets/custom-profile")
     out.mkdir(parents=True, exist_ok=True)
 
     if not token:
-        # Local offline render using public/avatar.png and baseline stats
+        # Local offline render using public/avatar.png and src/lib/sailikCalendar.json
         avatar_path = Path("public/avatar.png")
         avatar_bytes = (
             avatar_path.read_bytes()
@@ -281,6 +457,14 @@ def main():
             avatar_data_uri=avatar_uri,
         )
         (out / "collector.svg").write_text(svg, encoding="utf-8")
+
+        cal_path = Path("src/lib/sailikCalendar.json")
+        if cal_path.exists():
+            weeks_matrix = json.loads(cal_path.read_text(encoding="utf-8"))["weeks"]
+            (out / "city.svg").write_text(
+                render_city_card(weeks_matrix, handle="@sailiknanda"),
+                encoding="utf-8",
+            )
         return
 
     q = """query($login:String!){
@@ -352,9 +536,10 @@ def main():
     mime = "image/png" if avatar_bytes[:4] == b"\x89PNG" else "image/jpeg"
     avatar_uri = f"data:{mime};base64,{base64.b64encode(avatar_bytes).decode()}"
 
+    handle = "@" + u["login"].lower()
     collector_svg = render_collector_card(
         name=u["name"] or U,
-        handle="@" + u["login"].lower(),
+        handle=handle,
         subtitle=subtitle,
         stars=stars,
         followers=followers,
@@ -369,7 +554,20 @@ def main():
     )
     (out / "collector.svg").write_text(collector_svg, encoding="utf-8")
 
-    # Baseline cards for components #2-#4 (will be upgraded as reference images #2-#5 arrive)
+    # Component 02: Isometric 3D Contribution City from live GraphQL weeks
+    weeks_matrix = []
+    for w in weeks:
+        col = [0] * 7
+        for d in w["contributionDays"]:
+            idx = (date.fromisoformat(d["date"]).weekday() + 1) % 7
+            col[idx] = d["contributionCount"]
+        weeks_matrix.append(col)
+    (out / "city.svg").write_text(
+        render_city_card(weeks_matrix, handle=handle),
+        encoding="utf-8",
+    )
+
+    # Baseline cards for components #3-#4 (will be upgraded as reference images #3-#5 arrive)
     def txt(x, y, s, size=16, color="#e6faff", extra=""):
         return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" {extra}>{esc(s)}</text>'
 
@@ -422,38 +620,6 @@ def main():
     ):
         b += txt(590, 83 + i * 57, label, 12, "#d3b875") + txt(590, 106 + i * 57, val, 22, "#fff1c8")
     save_card("behind", 265, b)
-
-    b = (
-        rect(0, 0, 900, 440, "#104749", 24)
-        + txt(35, 48, "C O N T R I B U T I O N  C I T Y", 13, "#8ee5d9")
-        + txt(35, 83, f"{total:,}", 32)
-        + txt(35, 106, "contributions in the last year", 14, "#b1e8df")
-        + txt(35, 136, f"{sum(d['contributionCount'] > 0 for d in days)} active days", 14)
-        + txt(35, 157, f"Busiest day: {max((d['contributionCount'] for d in days), default=0)}", 14)
-    )
-    for i, w in enumerate(weeks):
-        for d in w["contributionDays"]:
-            j = (date.fromisoformat(d["date"]).weekday() + 1) % 7
-            n = d["contributionCount"]
-            x = 330 + i * 9 - j * 9
-            y = 105 + i * 4.1 + j * 4.1
-            h = min(115, math.sqrt(n) * 9)
-
-            def poly(points, c):
-                return (
-                    '<polygon points="'
-                    + " ".join(f"{a:.1f},{v:.1f}" for a, v in points)
-                    + f'" fill="{c}" stroke="#1c6969" stroke-width=".4"/>'
-                )
-
-            b += poly([(x, y), (x + 9, y + 4), (x, y + 8), (x - 9, y + 4)], "#246b6c")
-            if n:
-                b += (
-                    poly([(x - 9, y + 4), (x, y + 8), (x, y + 8 - h), (x - 9, y + 4 - h)], "#389b94")
-                    + poly([(x, y + 8), (x + 9, y + 4), (x + 9, y + 4 - h), (x, y + 8 - h)], "#247b7b")
-                    + poly([(x, y - h), (x + 9, y + 4 - h), (x, y + 8 - h), (x - 9, y + 4 - h)], "#91e4d2")
-                )
-    save_card("city", 440, b)
 
 
 if __name__ == "__main__":

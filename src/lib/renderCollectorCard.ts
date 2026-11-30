@@ -18,6 +18,7 @@ export interface CollectorCardConfig {
   languages: LanguagePower[];
   avatarHref: string;
   footerLabel: string;
+  animated?: boolean;
 }
 
 export const DEFAULT_SAILIK_CONFIG: CollectorCardConfig = {
@@ -39,6 +40,7 @@ export const DEFAULT_SAILIK_CONFIG: CollectorCardConfig = {
   ],
   avatarHref: '/avatar.png',
   footerLabel: 'github.com/SailikNanda',
+  animated: true,
 };
 
 export function escapeXml(value: string | number): string {
@@ -174,8 +176,8 @@ export function renderCollectorCardSvg(config: CollectorCardConfig): string {
   const statsSvg = statTiles
     .map(
       (tile) => `
-    <g>
-      <rect x="${tile.x}" y="${tile.y}" width="188" height="86" rx="13" fill="url(#tileBg)" stroke="#1f2438" stroke-width="1.2"/>
+    <g class="stat-tile">
+      <rect class="stat-tile-bg" x="${tile.x}" y="${tile.y}" width="188" height="86" rx="13" fill="url(#tileBg)" stroke="#1f2438" stroke-width="1.2"/>
       <text x="${tile.x + 21}" y="${tile.y + 42}" font-size="31" font-weight="500" fill="${tile.grad}" letter-spacing="-0.6">${escapeXml(tile.value)}</text>
       <text x="${tile.x + 21}" y="${tile.y + 66}" font-size="11" font-weight="500" fill="#7c879c" letter-spacing="1.45">${tile.label}</text>
     </g>`
@@ -184,12 +186,44 @@ export function renderCollectorCardSvg(config: CollectorCardConfig): string {
 
   // Calculate star X position based on starsText digit length so the star hugs the number cleanly
   const starOffsetX = 396 - starsText.length * 10 - 14;
+  const isAnimated = config.animated !== false;
 
   const avatarMarkup = config.avatarHref
     ? `<image x="79" y="83" width="322" height="232" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" href="${escapeXml(config.avatarHref)}" xlink:href="${escapeXml(config.avatarHref)}"/>`
     : `<rect x="79" y="96" width="322" height="184" rx="10" fill="#172030"/>`;
 
+  const animationStyle = isAnimated
+    ? `<style>
+    .holo-card-anim {
+      transform-box: view-box;
+      transform-origin: 240px 228px;
+      animation: holoFloat 5.2s ease-in-out infinite;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .holo-card-anim:hover {
+      animation-play-state: paused;
+      transform: translateY(-11px) translateX(4px) rotate(-1.6deg) scale(1.032);
+    }
+    .stat-tile-bg {
+      transition: stroke 180ms ease, fill 180ms ease;
+    }
+    .stat-tile:hover .stat-tile-bg {
+      stroke: #38d2e2;
+    }
+    @keyframes holoFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(-0.7deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .holo-card-anim {
+        animation: none !important;
+      }
+    }
+  </style>`
+    : '';
+
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="456" viewBox="0 0 960 456" fill="none" role="img" aria-label="${safeName} GitHub Collector's Edition Profile Card">
+  ${animationStyle}
   <defs>
     <linearGradient id="outerBg" x1="0" y1="0" x2="960" y2="456" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#08090f"/>
@@ -273,6 +307,10 @@ export function renderCollectorCardSvg(config: CollectorCardConfig): string {
       <rect x="56" y="38" width="368" height="380" rx="22"/>
     </clipPath>
 
+    <clipPath id="innerCardClip">
+      <rect x="63" y="45" width="354" height="366" rx="16"/>
+    </clipPath>
+
     <clipPath id="photoClip">
       <rect x="79" y="96" width="322" height="184" rx="10"/>
     </clipPath>
@@ -285,38 +323,40 @@ export function renderCollectorCardSvg(config: CollectorCardConfig): string {
   <!-- Outer Dark Collector Panel -->
   <rect x="0" y="0" width="960" height="456" rx="26" fill="url(#outerBg)"/>
 
-  <!-- Left Holographic Collector Trading Card (subtle clockwise tilt matching reference) -->
+  <!-- Left Holographic Collector Trading Card (subtle clockwise tilt + animated hover/foil shimmer) -->
   <g transform="rotate(1.1 240 228)" filter="url(#cardShadow)" font-family="'Plus Jakarta Sans','DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
-    <g clip-path="url(#holoFrameClip)">
-      <rect x="56" y="38" width="368" height="380" fill="url(#holoBase)"/>
-      <rect x="56" y="38" width="368" height="380" fill="url(#holoTopLeft)"/>
-      <rect x="56" y="38" width="368" height="380" fill="url(#holoTopRight)"/>
-      <rect x="56" y="38" width="368" height="380" fill="url(#holoBottomLeft)"/>
-      <rect x="56" y="38" width="368" height="380" fill="url(#holoBottomRight)"/>
+    <g class="holo-card-anim">
+      <g clip-path="url(#holoFrameClip)">
+        <rect x="56" y="38" width="368" height="380" fill="url(#holoBase)"/>
+        <rect x="56" y="38" width="368" height="380" fill="url(#holoTopLeft)"/>
+        <rect x="56" y="38" width="368" height="380" fill="url(#holoTopRight)"/>
+        <rect x="56" y="38" width="368" height="380" fill="url(#holoBottomLeft)"/>
+        <rect x="56" y="38" width="368" height="380" fill="url(#holoBottomRight)"/>
+      </g>
+
+      <!-- Inner Card Surface -->
+      <rect x="63" y="45" width="354" height="366" rx="16" fill="url(#innerCardBg)"/>
+      <rect x="63" y="45" width="354" height="366" rx="16" fill="url(#foilSheen)" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+
+      <!-- Card Header: Display Name + Gold Star Count -->
+      <text x="79" y="80" font-size="24" font-weight="600" fill="#ffffff" letter-spacing="-0.4">${safeName}</text>
+      <g transform="translate(${starOffsetX.toFixed(1)}, 66.5)">
+        <path d="M6.2 0.5L7.9 4.25L12 4.7L8.9 7.45L9.75 11.5L6.2 9.45L2.65 11.5L3.5 7.45L0.4 4.7L4.5 4.25L6.2 0.5Z" fill="#f5c542"/>
+      </g>
+      <text x="401" y="78" text-anchor="end" font-size="15.5" font-weight="600" fill="#f5c542" letter-spacing="-0.2">${escapeXml(starsText)}</text>
+
+      <!-- Portrait Photo Frame with Holographic Foil Glaze -->
+      ${avatarMarkup}
+      <rect x="79" y="96" width="322" height="184" rx="10" fill="url(#photoGlaze)"/>
+      <rect x="79" y="96" width="322" height="184" rx="10" fill="url(#photoVignette)"/>
+      <rect x="79.5" y="96.5" width="321" height="183" rx="9.5" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+
+      <!-- Rarity / Repo / Since Metadata Line -->
+      <text x="79" y="303" font-size="11" font-weight="600" fill="#7c96bc" letter-spacing="1.35">${metaLine}</text>
+
+      <!-- Language Power Rows -->
+      ${langRowsSvg}
     </g>
-
-    <!-- Inner Card Surface -->
-    <rect x="63" y="45" width="354" height="366" rx="16" fill="url(#innerCardBg)"/>
-    <rect x="63" y="45" width="354" height="366" rx="16" fill="url(#foilSheen)" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
-
-    <!-- Card Header: Display Name + Gold Star Count -->
-    <text x="79" y="80" font-size="24" font-weight="600" fill="#ffffff" letter-spacing="-0.4">${safeName}</text>
-    <g transform="translate(${starOffsetX.toFixed(1)}, 66.5)">
-      <path d="M6.2 0.5L7.9 4.25L12 4.7L8.9 7.45L9.75 11.5L6.2 9.45L2.65 11.5L3.5 7.45L0.4 4.7L4.5 4.25L6.2 0.5Z" fill="#f5c542"/>
-    </g>
-    <text x="401" y="78" text-anchor="end" font-size="15.5" font-weight="600" fill="#f5c542" letter-spacing="-0.2">${escapeXml(starsText)}</text>
-
-    <!-- Portrait Photo Frame with Holographic Foil Glaze -->
-    ${avatarMarkup}
-    <rect x="79" y="96" width="322" height="184" rx="10" fill="url(#photoGlaze)"/>
-    <rect x="79" y="96" width="322" height="184" rx="10" fill="url(#photoVignette)"/>
-    <rect x="79.5" y="96.5" width="321" height="183" rx="9.5" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
-
-    <!-- Rarity / Repo / Since Metadata Line -->
-    <text x="79" y="303" font-size="11" font-weight="600" fill="#7c96bc" letter-spacing="1.35">${metaLine}</text>
-
-    <!-- Language Power Rows -->
-    ${langRowsSvg}
   </g>
 
   <!-- Right Identity & Stat Tiles Panel -->

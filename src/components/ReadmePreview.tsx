@@ -1,17 +1,43 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type MouseEvent } from 'react';
+import { Play } from 'lucide-react';
 import { renderCollectorCardSvg, type CollectorCardConfig } from '../lib/renderCollectorCard';
+import { renderCityCardSvg, type CityCardConfig } from '../lib/renderCityCard';
 import { COMPONENT_SLOTS, type NavSectionId } from '../lib/exportTemplates';
 
 interface ReadmePreviewProps {
   config: CollectorCardConfig;
+  cityConfig: CityCardConfig;
   onSelectSection: (id: NavSectionId) => void;
 }
 
-export function ReadmePreview({ config, onSelectSection }: ReadmePreviewProps) {
+export function ReadmePreview({ config, cityConfig, onSelectSection }: ReadmePreviewProps) {
   const [githubTheme, setGithubTheme] = useState<'dark' | 'light'>('dark');
+  const [cityReplayKey, setCityReplayKey] = useState(0);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, tx: 0, ty: 0, active: false });
   const collectorSvg = useMemo(() => renderCollectorCardSvg(config), [config]);
+  const citySvg = useMemo(() => renderCityCardSvg(cityConfig), [cityConfig]);
 
   const isDark = githubTheme === 'dark';
+  const collectorAnimated = config.animated !== false;
+
+  const handleCollectorMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!collectorAnimated) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: Number(((0.5 - py) * 14).toFixed(2)),
+      ry: Number(((px - 0.5) * 18).toFixed(2)),
+      tx: Number(((px - 0.5) * 14).toFixed(1)),
+      ty: Number(((py - 0.5) * 10 - 8).toFixed(1)),
+      active: true,
+    });
+  };
+
+  const handleCollectorLeave = () => {
+    setTilt({ rx: 0, ry: 0, tx: 0, ty: 0, active: false });
+  };
 
   return (
     <section className="space-y-6">
@@ -66,7 +92,7 @@ export function ReadmePreview({ config, onSelectSection }: ReadmePreviewProps) {
           }`}
         >
           <span>SailikNanda / README.md</span>
-          <span>1 of 5 final components installed</span>
+          <span>2 of 5 final components installed</span>
         </div>
 
         <div className="p-6 sm:p-10 max-w-[920px] mx-auto space-y-8">
@@ -94,13 +120,66 @@ export function ReadmePreview({ config, onSelectSection }: ReadmePreviewProps) {
           {/* Slot 1: Live Pure-Code Collector's Edition Card */}
           <div className="space-y-2">
             <div
+              onMouseMove={handleCollectorMove}
+              onMouseLeave={handleCollectorLeave}
+              style={
+                collectorAnimated
+                  ? {
+                      transform: `perspective(950px) translate3d(${tilt.tx}px, ${tilt.ty}px, 0) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(${tilt.active ? 1.024 : 1})`,
+                      transition: tilt.active
+                        ? 'transform 90ms ease-out, box-shadow 180ms ease-out'
+                        : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms ease',
+                      boxShadow: tilt.active
+                        ? '0 26px 52px -12px rgba(0, 0, 0, 0.65)'
+                        : '0 8px 24px -8px rgba(0, 0, 0, 0.28)',
+                    }
+                  : undefined
+              }
+              className="relative w-full rounded-[26px] will-change-transform"
+            >
+              <div
+                className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+                dangerouslySetInnerHTML={{ __html: collectorSvg }}
+              />
+            </div>
+          </div>
+
+          {/* Slot 2: Live Pure-Code Contribution City */}
+          <div className="space-y-4">
+            <div
+              className={`pb-2 border-b flex items-center justify-between gap-3 ${
+                isDark ? 'border-[#21262d]' : 'border-[#d8dee4]'
+              }`}
+            >
+              <h2
+                className={`text-2xl font-bold font-display ${
+                  isDark ? 'text-[#e6edf3]' : 'text-[#1f2328]'
+                }`}
+              >
+                The city I built this year
+              </h2>
+              <button
+                type="button"
+                onClick={() => setCityReplayKey((k) => k + 1)}
+                className={`px-2.5 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 ${
+                  isDark
+                    ? 'border-[#30363d] text-cyan-300 hover:bg-[#21262d]'
+                    : 'border-[#d0d7de] text-cyan-700 hover:bg-[#f6f8fa]'
+                }`}
+              >
+                <Play className="w-3 h-3" aria-hidden="true" />
+                <span>Replay Rise</span>
+              </button>
+            </div>
+            <div
+              key={cityReplayKey}
               className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
-              dangerouslySetInnerHTML={{ __html: collectorSvg }}
+              dangerouslySetInnerHTML={{ __html: citySvg }}
             />
           </div>
 
-          {/* Upcoming Slots 2, 3, 4 */}
-          {COMPONENT_SLOTS.filter((s) => s.index >= 2 && s.index <= 4).map((slot) => (
+          {/* Upcoming Slots 3, 4 */}
+          {COMPONENT_SLOTS.filter((s) => s.index === 3 || s.index === 4).map((slot) => (
             <div
               key={slot.id}
               className={`rounded-xl border border-dashed p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${

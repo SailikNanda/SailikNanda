@@ -75,3 +75,13 @@ test('renderCollectorCardSvg reflects live edits to stats and handle prefix', ()
   assert.match(svg, />2,500<\/text>/);
   assert.doesNotMatch(svg, /github\.com\/SailikNanda/);
 });
+
+test('renderCollectorCardSvg embeds clean float and hover animation CSS without glossy sweep', () => {
+  const animatedSvg = renderCollectorCardSvg({ ...DEFAULT_SAILIK_CONFIG, animated: true });
+  const staticSvg = renderCollectorCardSvg({ ...DEFAULT_SAILIK_CONFIG, animated: false });
+
+  assert.match(animatedSvg, /@keyframes holoFloat/);
+  assert.match(animatedSvg, /\.holo-card-anim:hover/);
+  assert.doesNotMatch(animatedSvg, /holoSweep/);
+  assert.doesNotMatch(staticSvg, /@keyframes holoFloat/);
+});

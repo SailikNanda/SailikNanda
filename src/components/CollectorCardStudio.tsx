@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Check, Code2, Copy, Download, RotateCcw, SlidersHorizontal, Eye } from 'lucide-react';
+import { useMemo, useState, type MouseEvent } from 'react';
+import { Check, Code2, Copy, Download, RotateCcw, SlidersHorizontal, Sparkles, Eye } from 'lucide-react';
 import {
   DEFAULT_SAILIK_CONFIG,
   renderCollectorCardSvg,
@@ -21,8 +21,33 @@ export function CollectorCardStudio({ config, onChange, onReset }: CollectorCard
   const [backdrop, setBackdrop] = useState<CanvasBackdrop>('github-dark');
   const [copiedSvg, setCopiedSvg] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, tx: 0, ty: 0, active: false });
 
+  const isAnimated = config.animated !== false;
   const svgMarkup = useMemo(() => renderCollectorCardSvg(config), [config]);
+
+  const handleStageMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!isAnimated) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const ry = (px - 0.5) * 18;
+    const rx = (0.5 - py) * 14;
+    const tx = (px - 0.5) * 14;
+    const ty = (py - 0.5) * 10 - 8;
+    setTilt({
+      rx: Number(rx.toFixed(2)),
+      ry: Number(ry.toFixed(2)),
+      tx: Number(tx.toFixed(1)),
+      ty: Number(ty.toFixed(1)),
+      active: true,
+    });
+  };
+
+  const handleStageMouseLeave = () => {
+    setTilt({ rx: 0, ry: 0, tx: 0, ty: 0, active: false });
+  };
 
   const handleCopySvg = async () => {
     setIsExporting(true);
@@ -183,6 +208,20 @@ export function CollectorCardStudio({ config, onChange, onReset }: CollectorCard
 
               <button
                 type="button"
+                aria-pressed={isAnimated}
+                onClick={() => updateField('animated', !isAnimated)}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
+                  isAnimated
+                    ? 'bg-cyan-500/15 border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20'
+                    : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isAnimated ? 'Animation: On' : 'Animation: Off'}</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={handleCopySvg}
                 disabled={isExporting}
                 className="px-3 py-1.5 rounded-md text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
@@ -205,9 +244,29 @@ export function CollectorCardStudio({ config, onChange, onReset }: CollectorCard
           <div className="p-6 sm:p-10 flex items-center justify-center">
             <div
               data-testid="collector-svg-stage"
-              className="w-full max-w-[960px] [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
-              dangerouslySetInnerHTML={{ __html: svgMarkup }}
-            />
+              data-hover-active={tilt.active ? 'true' : 'false'}
+              onMouseMove={handleStageMouseMove}
+              onMouseLeave={handleStageMouseLeave}
+              style={
+                isAnimated
+                  ? {
+                      transform: `perspective(950px) translate3d(${tilt.tx}px, ${tilt.ty}px, 0) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(${tilt.active ? 1.024 : 1})`,
+                      transition: tilt.active
+                        ? 'transform 90ms ease-out, box-shadow 180ms ease-out'
+                        : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms ease',
+                      boxShadow: tilt.active
+                        ? '0 26px 52px -12px rgba(0, 0, 0, 0.65)'
+                        : '0 8px 24px -8px rgba(0, 0, 0, 0.28)',
+                    }
+                  : undefined
+              }
+              className="relative w-full max-w-[960px] rounded-[26px] will-change-transform"
+            >
+              <div
+                className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+                dangerouslySetInnerHTML={{ __html: svgMarkup }}
+              />
+            </div>
           </div>
         </div>
       )}

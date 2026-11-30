@@ -8,12 +8,14 @@ import {
   triggerFileDownload,
 } from '../lib/exportTemplates';
 import { renderCollectorCardSvg, type CollectorCardConfig } from '../lib/renderCollectorCard';
+import { renderCityCardSvg, type CityCardConfig } from '../lib/renderCityCard';
 
 interface ExportPanelProps {
   config: CollectorCardConfig;
+  cityConfig: CityCardConfig;
 }
 
-export function ExportPanel({ config }: ExportPanelProps) {
+export function ExportPanel({ config, cityConfig }: ExportPanelProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const handleCopy = async (id: string, text: string) => {
@@ -28,6 +30,11 @@ export function ExportPanel({ config }: ExportPanelProps) {
     triggerFileDownload('collector.svg', svg);
   };
 
+  const handleDownloadCitySvg = () => {
+    const svg = renderCityCardSvg(cityConfig);
+    triggerFileDownload('city.svg', svg);
+  };
+
   return (
     <section className="space-y-6">
       <div>
@@ -38,29 +45,51 @@ export function ExportPanel({ config }: ExportPanelProps) {
           Export Pure Code &amp; Push to GitHub
         </h1>
         <p className="mt-1 text-sm text-slate-400 max-w-2xl">
-          Both <code className="font-mono text-cyan-300">assets/custom-profile/collector.svg</code> and{' '}
-          <code className="font-mono text-cyan-300">scripts/render_custom_profile.py</code> are already saved inside your workspace repository.
+          Both <code className="font-mono text-cyan-300">assets/custom-profile/collector.svg</code>,{' '}
+          <code className="font-mono text-cyan-300">assets/custom-profile/city.svg</code>, and{' '}
+          <code className="font-mono text-cyan-300">scripts/render_custom_profile.py</code> are saved inside your repository.
         </p>
       </div>
 
       {/* Direct Downloads */}
-      <div className="p-5 rounded-xl border border-slate-800/80 bg-[#0e111a] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-sm font-semibold text-white font-display">
-            Standalone collector.svg (Base64 Portrait Embedded)
-          </h2>
-          <p className="mt-1 text-xs text-slate-400">
-            Drop directly into <code className="font-mono text-slate-300">assets/custom-profile/collector.svg</code> — renders identically on GitHub without external image blocking.
-          </p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="p-5 rounded-xl border border-slate-800/80 bg-[#0e111a] flex flex-col justify-between gap-4">
+          <div>
+            <h2 className="text-sm font-semibold text-white font-display">
+              01. collector.svg (Base64 Portrait)
+            </h2>
+            <p className="mt-1 text-xs text-slate-400">
+              Drop into <code className="font-mono text-slate-300">assets/custom-profile/collector.svg</code>.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleDownloadCollectorSvg}
+            className="px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 text-xs font-semibold hover:bg-cyan-400 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 self-start"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Download collector.svg</span>
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={handleDownloadCollectorSvg}
-          className="px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 text-xs font-semibold hover:bg-cyan-400 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 self-start sm:self-auto"
-        >
-          <Download className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Download collector.svg</span>
-        </button>
+
+        <div className="p-5 rounded-xl border border-slate-800/80 bg-[#0e111a] flex flex-col justify-between gap-4">
+          <div>
+            <h2 className="text-sm font-semibold text-white font-display">
+              02. city.svg (Isometric 3D City)
+            </h2>
+            <p className="mt-1 text-xs text-slate-400">
+              Drop into <code className="font-mono text-slate-300">assets/custom-profile/city.svg</code>.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleDownloadCitySvg}
+            className="px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 text-xs font-semibold hover:bg-cyan-400 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 self-start"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Download city.svg</span>
+          </button>
+        </div>
       </div>
 
       {/* Git Push Commands */}

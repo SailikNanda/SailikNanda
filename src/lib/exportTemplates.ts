@@ -32,9 +32,9 @@ export const COMPONENT_SLOTS: ComponentSlotMeta[] = [
     index: 2,
     title: 'The City I Built This Year',
     targetFile: 'assets/custom-profile/city.svg',
-    status: 'awaiting-image',
-    requestedPart: 'Isometric contribution city panel showing daily contribution buildings and summary metrics.',
-    notes: 'Upload reference image #2 and describe the exact panel area to replace the baseline renderer with a pixel-accurate pure-code SVG.',
+    status: 'ready',
+    requestedPart: 'Isometric 3D contribution city panel showing daily contribution buildings and summary metrics.',
+    notes: 'Rebuilt 100% in pure isometric SVG code from your live 53-week GitHub calendar and synced to scripts/render_custom_profile.py.',
   },
   {
     id: 'card-3',
@@ -65,28 +65,18 @@ export const COMPONENT_SLOTS: ComponentSlotMeta[] = [
   },
 ];
 
-export const README_SNIPPET = `<h1 align="center">Hey 👨‍💻 I’m Sailik Nanda</h1>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/SailikNanda/SailikNanda/main/assets/custom-profile/coding-room.svg" width="100%" alt="Sailik Nanda hero illustration" />
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/SailikNanda/SailikNanda/main/assets/custom-profile/collector.svg" width="100%" alt="Sailik Nanda Collector's Edition Profile Card" />
+export const README_SNIPPET = `<p align="center">
+  <img src="./assets/custom-profile/collector.svg" width="100%" alt="Sailik Nanda Collector's Edition Profile Card" />
 </p>
 
 ## The city I built this year
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/SailikNanda/SailikNanda/main/assets/custom-profile/city.svg" width="100%" alt="Isometric contribution city" />
+  <img src="./assets/custom-profile/city.svg" width="100%" alt="The city I built this year — isometric contribution city" />
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/SailikNanda/SailikNanda/main/assets/custom-profile/activity.svg" width="100%" alt="Contribution Activity" />
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/SailikNanda/SailikNanda/main/assets/custom-profile/behind.svg" width="100%" alt="Behind the Scenes" />
+  <a href="https://github.com/SailikNanda">GitHub</a> · <a href="https://era-ai-os.vercel.app">Website</a>
 </p>`;
 
 export const GITHUB_WORKFLOW_YML = `name: Custom profile cards
@@ -119,8 +109,8 @@ jobs:
           git diff --cached --quiet || git commit -m "Refresh custom profile cards"
           git push`;
 
-export const GIT_PUSH_COMMANDS = `git add assets/custom-profile/collector.svg scripts/render_custom_profile.py scripts/custom-profile-readme.md README.md
-git commit -m "Add pure-code Collector's Edition profile card"
+export const GIT_PUSH_COMMANDS = `git add assets/custom-profile/collector.svg assets/custom-profile/city.svg scripts/render_custom_profile.py scripts/custom-profile-readme.md README.md
+git commit -m "Add pure-code Collector Card and Contribution City"
 git push origin main`;
 
 export async function imageUrlToDataUri(url: string): Promise<string> {

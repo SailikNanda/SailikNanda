@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Download } from 'lucide-react';
 import { Sidebar } from './components/Sidebar';
 import { CollectorCardStudio } from './components/CollectorCardStudio';
+import { CityCardStudio } from './components/CityCardStudio';
 import { ReadmePreview } from './components/ReadmePreview';
 import { ExportPanel } from './components/ExportPanel';
 import { UpcomingSlotView } from './components/UpcomingSlotView';
@@ -11,6 +12,11 @@ import {
   type CollectorCardConfig,
 } from './lib/renderCollectorCard';
 import {
+  DEFAULT_CITY_CONFIG,
+  renderCityCardSvg,
+  type CityCardConfig,
+} from './lib/renderCityCard';
+import {
   COMPONENT_SLOTS,
   imageUrlToDataUri,
   triggerFileDownload,
@@ -18,19 +24,26 @@ import {
 } from './lib/exportTemplates';
 
 export function App() {
-  const [activeSection, setActiveSection] = useState<NavSectionId>('card-1');
+  const [activeSection, setActiveSection] = useState<NavSectionId>('card-2');
   const [cardConfig, setCardConfig] = useState<CollectorCardConfig>(DEFAULT_SAILIK_CONFIG);
+  const [cityConfig, setCityConfig] = useState<CityCardConfig>(DEFAULT_CITY_CONFIG);
   const [downloading, setDownloading] = useState(false);
+
+  const isCityActive = activeSection === 'card-2';
 
   const handleQuickDownload = async () => {
     setDownloading(true);
     try {
-      const embeddedAvatar = await imageUrlToDataUri(cardConfig.avatarHref);
-      const standaloneSvg = renderCollectorCardSvg({
-        ...cardConfig,
-        avatarHref: embeddedAvatar,
-      });
-      triggerFileDownload('collector.svg', standaloneSvg);
+      if (isCityActive) {
+        triggerFileDownload('city.svg', renderCityCardSvg(cityConfig));
+      } else {
+        const embeddedAvatar = await imageUrlToDataUri(cardConfig.avatarHref);
+        const standaloneSvg = renderCollectorCardSvg({
+          ...cardConfig,
+          avatarHref: embeddedAvatar,
+        });
+        triggerFileDownload('collector.svg', standaloneSvg);
+      }
     } finally {
       setDownloading(false);
     }
@@ -74,7 +87,7 @@ export function App() {
           className="px-3.5 py-1.5 rounded-lg bg-cyan-500 text-slate-950 hover:bg-cyan-400 text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Download collector.svg</span>
+          <span>{isCityActive ? 'Download city.svg' : 'Download collector.svg'}</span>
         </button>
       </header>
 
@@ -91,6 +104,13 @@ export function App() {
                 onReset={() => setCardConfig(DEFAULT_SAILIK_CONFIG)}
               />
             )}
+            {activeSection === 'card-2' && (
+              <CityCardStudio
+                config={cityConfig}
+                onChange={setCityConfig}
+                onReset={() => setCityConfig(DEFAULT_CITY_CONFIG)}
+              />
+            )}
             {activeUpcomingSlot && (
               <UpcomingSlotView
                 slot={activeUpcomingSlot}
@@ -98,9 +118,15 @@ export function App() {
               />
             )}
             {activeSection === 'readme-preview' && (
-              <ReadmePreview config={cardConfig} onSelectSection={setActiveSection} />
+              <ReadmePreview
+                config={cardConfig}
+                cityConfig={cityConfig}
+                onSelectSection={setActiveSection}
+              />
             )}
-            {activeSection === 'export-push' && <ExportPanel config={cardConfig} />}
+            {activeSection === 'export-push' && (
+              <ExportPanel config={cardConfig} cityConfig={cityConfig} />
+            )}
           </div>
         </main>
       </div>
