@@ -9,13 +9,15 @@ import {
 } from '../lib/exportTemplates';
 import { renderCollectorCardSvg, type CollectorCardConfig } from '../lib/renderCollectorCard';
 import { renderCityCardSvg, type CityCardConfig } from '../lib/renderCityCard';
+import { renderActivityCardSvg, type ActivityCardConfig } from '../lib/renderActivityCard';
 
 interface ExportPanelProps {
   config: CollectorCardConfig;
   cityConfig: CityCardConfig;
+  activityConfig: ActivityCardConfig;
 }
 
-export function ExportPanel({ config, cityConfig }: ExportPanelProps) {
+export function ExportPanel({ config, cityConfig, activityConfig }: ExportPanelProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const handleCopy = async (id: string, text: string) => {
@@ -35,6 +37,11 @@ export function ExportPanel({ config, cityConfig }: ExportPanelProps) {
     triggerFileDownload('city.svg', svg);
   };
 
+  const handleDownloadActivitySvg = () => {
+    const svg = renderActivityCardSvg(activityConfig);
+    triggerFileDownload('activity.svg', svg);
+  };
+
   return (
     <section className="space-y-6">
       <div>
@@ -45,14 +52,15 @@ export function ExportPanel({ config, cityConfig }: ExportPanelProps) {
           Export Pure Code &amp; Push to GitHub
         </h1>
         <p className="mt-1 text-sm text-slate-400 max-w-2xl">
-          Both <code className="font-mono text-cyan-300">assets/custom-profile/collector.svg</code>,{' '}
-          <code className="font-mono text-cyan-300">assets/custom-profile/city.svg</code>, and{' '}
+          All three SVGs (<code className="font-mono text-cyan-300">collector.svg</code>,{' '}
+          <code className="font-mono text-cyan-300">city.svg</code>,{' '}
+          <code className="font-mono text-cyan-300">activity.svg</code>) and{' '}
           <code className="font-mono text-cyan-300">scripts/render_custom_profile.py</code> are saved inside your repository.
         </p>
       </div>
 
       {/* Direct Downloads */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="p-5 rounded-xl border border-slate-800/80 bg-[#0e111a] flex flex-col justify-between gap-4">
           <div>
             <h2 className="text-sm font-semibold text-white font-display">
@@ -88,6 +96,25 @@ export function ExportPanel({ config, cityConfig }: ExportPanelProps) {
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Download city.svg</span>
+          </button>
+        </div>
+
+        <div className="p-5 rounded-xl border border-slate-800/80 bg-[#0e111a] flex flex-col justify-between gap-4">
+          <div>
+            <h2 className="text-sm font-semibold text-white font-display">
+              03. activity.svg (Contribution Activity)
+            </h2>
+            <p className="mt-1 text-xs text-slate-400">
+              Drop into <code className="font-mono text-slate-300">assets/custom-profile/activity.svg</code>.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleDownloadActivitySvg}
+            className="px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 text-xs font-semibold hover:bg-cyan-400 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 self-start"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Download activity.svg</span>
           </button>
         </div>
       </div>

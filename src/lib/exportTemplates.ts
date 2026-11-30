@@ -41,9 +41,9 @@ export const COMPONENT_SLOTS: ComponentSlotMeta[] = [
     index: 3,
     title: 'Contribution Activity',
     targetFile: 'assets/custom-profile/activity.svg',
-    status: 'awaiting-image',
-    requestedPart: 'Contribution activity heatmap panel with yearly contribution total and exact color palette.',
-    notes: 'Upload reference image #3 to match exact card framing, typography, grid spacing, and color stops.',
+    status: 'ready',
+    requestedPart: 'Contribution activity heatmap panel with yearly contribution total and exact aurora cyan palette.',
+    notes: 'Rebuilt 100% in pure SVG code from Pic #3 using your live 53-week GitHub calendar and synced to scripts/render_custom_profile.py.',
   },
   {
     id: 'card-4',
@@ -73,6 +73,10 @@ export const README_SNIPPET = `<p align="center">
 
 <p align="center">
   <img src="./assets/custom-profile/city.svg" width="100%" alt="The city I built this year — isometric contribution city" />
+</p>
+
+<p align="center">
+  <img src="./assets/custom-profile/activity.svg" width="100%" alt="Contribution Activity" />
 </p>
 
 <p align="center">
@@ -109,8 +113,8 @@ jobs:
           git diff --cached --quiet || git commit -m "Refresh custom profile cards"
           git push`;
 
-export const GIT_PUSH_COMMANDS = `git add assets/custom-profile/collector.svg assets/custom-profile/city.svg scripts/render_custom_profile.py scripts/custom-profile-readme.md README.md
-git commit -m "Add pure-code Collector Card and Contribution City"
+export const GIT_PUSH_COMMANDS = `git add assets/custom-profile/collector.svg assets/custom-profile/city.svg assets/custom-profile/activity.svg scripts/render_custom_profile.py scripts/custom-profile-readme.md README.md
+git commit -m "Add pure-code Contribution Activity card"
 git push origin main`;
 
 export async function imageUrlToDataUri(url: string): Promise<string> {

@@ -426,6 +426,160 @@ def render_city_card(
 </svg>'''
 
 
+ACTIVITY_LEVEL_COLORS = ("#101c2d", "#144a6b", "#17709e", "#1f9fd9", "#2ad0ff")
+
+
+def get_activity_level(count, max_day):
+    safe = max(0, int(count))
+    if safe <= 0:
+        return 0
+    ratio = safe / max(max_day, 12)
+    if ratio >= 0.50:
+        return 4
+    if ratio >= 0.25:
+        return 3
+    if ratio >= 0.08:
+        return 2
+    return 1
+
+
+def render_activity_card(
+    weeks_matrix,
+    title="Contribution Activity",
+    subtitle_suffix="contributions in the last year",
+    less_label="Less",
+    more_label="More",
+    footer_label="github.com/SailikNanda",
+):
+    total = sum(max(0, int(v)) for col in weeks_matrix for v in col)
+    max_day = max((int(v) for col in weeks_matrix for v in col), default=0)
+    week_count = min(53, len(weeks_matrix))
+    first_active_week = next(
+        (i for i, col in enumerate(weeks_matrix[:week_count]) if any(v > 0 for v in col)),
+        0,
+    )
+    active_span = max(1, week_count - 1 - first_active_week)
+
+    grid_x, grid_y = 52.0, 117.0
+    pitch = 15.7
+    cell_size = 12.2
+    cell_rx = 2.6
+
+    cells = []
+    for w in range(week_count):
+        col = weeks_matrix[w]
+        for d in range(7):
+            count = max(0, int(col[d])) if d < len(col) else 0
+            level = get_activity_level(count, max_day)
+            x = grid_x + w * pitch
+            y = grid_y + d * pitch
+            fill = ACTIVITY_LEVEL_COLORS[level]
+            if level == 0:
+                cells.append(
+                    f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell_size}" height="{cell_size}" rx="{cell_rx}" fill="{fill}" fill-opacity="0.82"/>'
+                )
+            else:
+                wave_progress = max(0, w - first_active_week) / active_span
+                delay_ms = round(90 + wave_progress * 820 + d * 24)
+                cx = x + cell_size / 2
+                cy = y + cell_size / 2
+                glow = ' filter="url(#peakCellGlow)"' if level == 4 else ""
+                cells.append(
+                    f'<rect class="act-cell" x="{x:.1f}" y="{y:.1f}" width="{cell_size}" height="{cell_size}" rx="{cell_rx}" fill="{fill}"{glow} style="transform-origin:{cx:.1f}px {cy:.1f}px;animation-delay:{delay_ms}ms"/>'
+                )
+
+    legend_squares = "".join(
+        f'<rect x="{740 + idx * 17}" y="72" width="13" height="13" rx="3" fill="{color}"'
+        + (' fill-opacity="0.88"' if idx == 0 else "")
+        + "/>"
+        for idx, color in enumerate(ACTIVITY_LEVEL_COLORS)
+    )
+    subtitle_text = f"{total:,} {subtitle_suffix}".strip()
+    footer_svg = (
+        f'<text x="916" y="261" text-anchor="end" font-size="11.5" font-weight="400" fill="#737294" letter-spacing="0.15">{esc(footer_label)}</text>'
+        if footer_label
+        else ""
+    )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="274" viewBox="0 0 960 274" fill="none" role="img" aria-label="{esc(title)} — {esc(subtitle_text)}">
+  <style>
+    .act-cell {{
+      transform-box: view-box;
+      animation: cellPop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: filter 160ms ease;
+    }}
+    .act-cell:hover {{ filter: brightness(1.28); }}
+    @keyframes cellPop {{
+      0% {{ transform: scale(0.72); opacity: 0.35; }}
+      100% {{ transform: scale(1); opacity: 1; }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .act-cell {{ animation: none !important; transform: none !important; opacity: 1 !important; }}
+    }}
+  </style>
+  <defs>
+    <linearGradient id="actOuterBg" x1="0" y1="0" x2="960" y2="274" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08131f"/>
+      <stop offset="46%" stop-color="#060a14"/>
+      <stop offset="100%" stop-color="#0b091c"/>
+    </linearGradient>
+    <radialGradient id="actTopCyanGlow" cx="185" cy="18" r="265" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1cb0cc" stop-opacity="0.58"/>
+      <stop offset="42%" stop-color="#116984" stop-opacity="0.32"/>
+      <stop offset="78%" stop-color="#0a2940" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#060a14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="actRightVioletGlow" cx="945" cy="240" r="245" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6b2b94" stop-opacity="0.52"/>
+      <stop offset="45%" stop-color="#3c1b66" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0b091c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="actOuterStroke" x1="0" y1="0" x2="960" y2="274" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#228eab" stop-opacity="0.78"/>
+      <stop offset="35%" stop-color="#1d5678" stop-opacity="0.65"/>
+      <stop offset="72%" stop-color="#2c355c" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#63358f" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="actInnerBg" x1="30" y1="28" x2="930" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1a29" stop-opacity="0.74"/>
+      <stop offset="38%" stop-color="#070d18" stop-opacity="0.84"/>
+      <stop offset="100%" stop-color="#0b0d1b" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="actInnerStroke" x1="30" y1="28" x2="930" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#267c9c" stop-opacity="0.78"/>
+      <stop offset="50%" stop-color="#1f4663" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#483a70" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="actTitleGrad" x1="52" y1="44" x2="340" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#45d0ff"/>
+      <stop offset="100%" stop-color="#2eb8f2"/>
+    </linearGradient>
+    <filter id="peakCellGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#2ad0ff" flood-opacity="0.65"/>
+    </filter>
+    <clipPath id="actOuterClip"><rect x="0" y="0" width="960" height="274" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#actOuterClip)">
+    <rect x="0" y="0" width="960" height="274" rx="26" fill="url(#actOuterBg)"/>
+    <rect x="0" y="0" width="960" height="274" rx="26" fill="url(#actTopCyanGlow)"/>
+    <rect x="0" y="0" width="960" height="274" rx="26" fill="url(#actRightVioletGlow)"/>
+    <rect x="30" y="28" width="900" height="212" rx="22" fill="url(#actInnerBg)" stroke="url(#actInnerStroke)" stroke-width="1.25"/>
+    <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif">
+      <text x="52" y="72" font-size="29" font-weight="500" fill="url(#actTitleGrad)" letter-spacing="-0.45">{esc(title)}</text>
+      <text x="54" y="99" font-size="15.5" font-weight="400" fill="#a2b6cc" letter-spacing="-0.15">{esc(subtitle_text)}</text>
+      <text x="730" y="83" text-anchor="end" font-size="13" font-weight="400" fill="#95abc2">{esc(less_label)}</text>
+      {legend_squares}
+      <text x="835" y="83" text-anchor="start" font-size="13" font-weight="400" fill="#95abc2">{esc(more_label)}</text>
+      {footer_svg}
+    </g>
+    <g>
+      {''.join(cells)}
+    </g>
+  </g>
+  <rect x="0.75" y="0.75" width="958.5" height="272.5" rx="25.25" stroke="url(#actOuterStroke)" stroke-width="1.5"/>
+</svg>'''
+
+
 def main():
     token = os.environ.get("PROFILE_TOKEN") or os.environ.get("GITHUB_TOKEN")
     out = Path("assets/custom-profile")
@@ -463,6 +617,10 @@ def main():
             weeks_matrix = json.loads(cal_path.read_text(encoding="utf-8"))["weeks"]
             (out / "city.svg").write_text(
                 render_city_card(weeks_matrix, handle="@sailiknanda"),
+                encoding="utf-8",
+            )
+            (out / "activity.svg").write_text(
+                render_activity_card(weeks_matrix),
                 encoding="utf-8",
             )
         return
@@ -567,7 +725,13 @@ def main():
         encoding="utf-8",
     )
 
-    # Baseline cards for components #3-#4 (will be upgraded as reference images #3-#5 arrive)
+    # Component 03: Contribution Activity aurora heatmap from live GraphQL weeks
+    (out / "activity.svg").write_text(
+        render_activity_card(weeks_matrix),
+        encoding="utf-8",
+    )
+
+    # Baseline card for component #4 (will be upgraded when Pic #4 arrives)
     def txt(x, y, s, size=16, color="#e6faff", extra=""):
         return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" {extra}>{esc(s)}</text>'
 
@@ -578,7 +742,6 @@ def main():
         (out / f"{name}.svg").write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" font-family="Arial,sans-serif">'
             '<defs>'
-            '<linearGradient id="blue" x2="1" y2="1"><stop stop-color="#134d60"/><stop offset=".4" stop-color="#101727"/><stop offset="1" stop-color="#241b39"/></linearGradient>'
             '<linearGradient id="gold" x2="1" y2="1"><stop stop-color="#33270e"/><stop offset="1" stop-color="#080807"/></linearGradient>'
             "</defs>"
             + rect(0, 0, 900, h, bg, 24)
@@ -596,15 +759,6 @@ def main():
                 level = 0 if n == 0 else min(4, 1 + int(math.log2(n)))
                 out_str += rect(x + i * step, y + j * step, step - 3, step - 3, colors[level], 2)
         return out_str
-
-    b = (
-        rect(0, 0, 900, 240, "url(#blue)", 24)
-        + rect(28, 25, 844, 190, "#0c1420", 20, 'stroke="#2383a4"')
-        + txt(47, 62, "Contribution Activity", 27, "#24c9fa")
-        + txt(49, 90, f"{total:,} contributions in the last year", 15, "#8edfff")
-        + grid(weeks, 48, 112, 15, ["#102131", "#17465d", "#186c8c", "#2496bd", "#23c7f4"])
-    )
-    save_card("activity", 240, b)
 
     b = (
         rect(0, 0, 900, 265, "url(#gold)", 24)

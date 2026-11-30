@@ -2,20 +2,28 @@ import { useMemo, useState, type MouseEvent } from 'react';
 import { Play } from 'lucide-react';
 import { renderCollectorCardSvg, type CollectorCardConfig } from '../lib/renderCollectorCard';
 import { renderCityCardSvg, type CityCardConfig } from '../lib/renderCityCard';
+import { renderActivityCardSvg, type ActivityCardConfig } from '../lib/renderActivityCard';
 import { COMPONENT_SLOTS, type NavSectionId } from '../lib/exportTemplates';
 
 interface ReadmePreviewProps {
   config: CollectorCardConfig;
   cityConfig: CityCardConfig;
+  activityConfig: ActivityCardConfig;
   onSelectSection: (id: NavSectionId) => void;
 }
 
-export function ReadmePreview({ config, cityConfig, onSelectSection }: ReadmePreviewProps) {
+export function ReadmePreview({
+  config,
+  cityConfig,
+  activityConfig,
+  onSelectSection,
+}: ReadmePreviewProps) {
   const [githubTheme, setGithubTheme] = useState<'dark' | 'light'>('dark');
   const [cityReplayKey, setCityReplayKey] = useState(0);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, tx: 0, ty: 0, active: false });
   const collectorSvg = useMemo(() => renderCollectorCardSvg(config), [config]);
   const citySvg = useMemo(() => renderCityCardSvg(cityConfig), [cityConfig]);
+  const activitySvg = useMemo(() => renderActivityCardSvg(activityConfig), [activityConfig]);
 
   const isDark = githubTheme === 'dark';
   const collectorAnimated = config.animated !== false;
@@ -92,7 +100,7 @@ export function ReadmePreview({ config, cityConfig, onSelectSection }: ReadmePre
           }`}
         >
           <span>SailikNanda / README.md</span>
-          <span>2 of 5 final components installed</span>
+          <span>3 of 5 final components installed</span>
         </div>
 
         <div className="p-6 sm:p-10 max-w-[920px] mx-auto space-y-8">
@@ -178,8 +186,16 @@ export function ReadmePreview({ config, cityConfig, onSelectSection }: ReadmePre
             />
           </div>
 
-          {/* Upcoming Slots 3, 4 */}
-          {COMPONENT_SLOTS.filter((s) => s.index === 3 || s.index === 4).map((slot) => (
+          {/* Slot 3: Live Pure-Code Contribution Activity */}
+          <div className="space-y-2">
+            <div
+              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+              dangerouslySetInnerHTML={{ __html: activitySvg }}
+            />
+          </div>
+
+          {/* Upcoming Slot 4 */}
+          {COMPONENT_SLOTS.filter((s) => s.index === 4).map((slot) => (
             <div
               key={slot.id}
               className={`rounded-xl border border-dashed p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
