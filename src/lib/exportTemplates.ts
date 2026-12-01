@@ -75,7 +75,13 @@ export const COMPONENT_SLOTS: ComponentSlotMeta[] = [
   },
 ];
 
-export const README_SNIPPET = `<h1 align="center">Hey 👨‍💻 I'm Sailik Nanda</h1>
+export const README_SNIPPET = `<p align="center">
+  <img src="./assets/custom-profile/hero-title.svg" width="100%" alt="Hey I'm Sailik Nanda — Animated Display Title" />
+</p>
+
+<div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=26&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=860&height=52&lines=B.Tech+Student+%C2%B7+MAKAUT+(Information+Technology);AI+Agent+Builder+%C2%B7+Voice-First+Workflows;Building+ERA+%E2%80%94+a+Jarvis-inspired+Personal+AI+Agent;Coding+dreams+into+digital+life+%C2%B7+West+Bengal%2C+India" alt="Animated tagline" width="860" />
+</div>
 
 <p align="center">
   <img src="./assets/custom-profile/coding-room.gif" width="100%" alt="Animated pixel-art late-night coding room" />
@@ -83,6 +89,14 @@ export const README_SNIPPET = `<h1 align="center">Hey 👨‍💻 I'm Sailik Nan
 
 <p align="center">
   <img src="./assets/custom-profile/collector.svg" width="100%" alt="Sailik Nanda Collector's Edition Profile Card" />
+</p>
+
+<p align="center">
+  <img src="./assets/custom-profile/about-bio.svg" width="100%" alt="About Sailik Nanda — Animated Bio Card" />
+</p>
+
+<p align="center">
+  <img src="./assets/custom-profile/projects-showcase.svg" width="100%" alt="Featured ERA & Public Projects Showcase" />
 </p>
 
 ## The city I built this year
@@ -101,10 +115,6 @@ export const README_SNIPPET = `<h1 align="center">Hey 👨‍💻 I'm Sailik Nan
 
 <p align="center">
   <img src="./assets/custom-profile/midnight-desk.svg" width="100%" alt="Keep Coding. Keep Growing. — Late-night developer desk showcase" />
-</p>
-
-<p align="center">
-  <a href="https://github.com/SailikNanda">GitHub</a> · <a href="https://era-ai-os.vercel.app">Website</a>
 </p>`;
 
 export const GITHUB_WORKFLOW_YML = `name: Custom profile cards
@@ -113,6 +123,7 @@ on:
   push:
     paths:
       - scripts/render_custom_profile.py
+      - scripts/custom-profile-readme.md
       - .github/workflows/custom-profile.yml
   schedule:
     - cron: '17 */12 * * *'
@@ -134,11 +145,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/custom-profile README.md
-          git diff --cached --quiet || git commit -m "Refresh custom profile cards"
-          git push`;
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh custom profile cards"
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1`;
 
-export const GIT_PUSH_COMMANDS = `git add assets/custom-profile/coding-room.gif assets/custom-profile/collector.svg assets/custom-profile/city.svg assets/custom-profile/activity.svg assets/custom-profile/behind.svg assets/custom-profile/midnight-desk.jpg assets/custom-profile/midnight-desk.svg scripts/render_custom_profile.py scripts/custom-profile-readme.md README.md
-git commit -m "Complete all 6 GitHub profile components with animated GIF and Midnight Desk closing banner"
+export const GIT_PUSH_COMMANDS = `git add assets/custom-profile scripts/render_custom_profile.py scripts/custom-profile-readme.md .github/workflows/custom-profile.yml README.md
+git commit -m "Restore styled animated bio, projects, stats and unify with all 6 custom profile cards"
 git push origin main`;
 
 export async function imageUrlToDataUri(url: string): Promise<string> {

@@ -4,14 +4,17 @@ import { renderCollectorCardSvg, type CollectorCardConfig } from '../lib/renderC
 import { renderCityCardSvg, type CityCardConfig } from '../lib/renderCityCard';
 import { renderActivityCardSvg, type ActivityCardConfig } from '../lib/renderActivityCard';
 import { renderBehindCardSvg, type BehindCardConfig } from '../lib/renderBehindCard';
-import {
-  renderDevIconSvg,
-  type CodingRoomConfig,
-} from '../lib/renderCodingRoom';
+import { type CodingRoomConfig } from '../lib/renderCodingRoom';
 import {
   renderMidnightDeskSvg,
   type MidnightDeskConfig,
 } from '../lib/renderMidnightDesk';
+import {
+  DEFAULT_BIO_SHOWCASE_CONFIG,
+  renderAboutBioSvg,
+  renderHeroTitleSvg,
+  renderProjectsShowcaseSvg,
+} from '../lib/renderBioShowcase';
 
 interface ReadmePreviewProps {
   config: CollectorCardConfig;
@@ -38,7 +41,9 @@ export function ReadmePreview({
   const activitySvg = useMemo(() => renderActivityCardSvg(activityConfig), [activityConfig]);
   const behindSvg = useMemo(() => renderBehindCardSvg(behindConfig), [behindConfig]);
   const midnightDeskSvg = useMemo(() => renderMidnightDeskSvg(midnightDeskConfig), [midnightDeskConfig]);
-  const devBadgeSvg = useMemo(() => renderDevIconSvg(32), []);
+  const aboutBioSvg = useMemo(() => renderAboutBioSvg(DEFAULT_BIO_SHOWCASE_CONFIG), []);
+  const heroTitleSvg = useMemo(() => renderHeroTitleSvg(codingRoomConfig.name, true), [codingRoomConfig.name]);
+  const projectsShowcaseSvg = useMemo(() => renderProjectsShowcaseSvg(true), []);
 
   const isDark = githubTheme === 'dark';
   const collectorAnimated = config.animated !== false;
@@ -115,24 +120,17 @@ export function ReadmePreview({
           }`}
         >
           <span>SailikNanda / README.md</span>
-          <span>6 of 6 final components installed</span>
+          <span>Full Profile · 6 Visual Cards + Animated Bio &amp; Projects</span>
         </div>
 
         <div className="p-6 sm:p-10 max-w-[920px] mx-auto space-y-8">
-          {/* Slot 5: Intro Header + Exact Animated Coding Room GIF */}
+          {/* Slot 5: Animated Flowing-Gradient Hero Title + Exact Coding Room GIF */}
           <div data-testid="readme-preview-card5" className="space-y-4">
-            <h2
-              className={`pb-3 border-b flex items-center justify-center gap-2.5 text-2xl sm:text-3xl font-bold tracking-tight font-display ${
-                isDark ? 'border-[#21262d] text-[#f0f6fc]' : 'border-[#d8dee4] text-[#1f2328]'
-              }`}
-            >
-              <span>{codingRoomConfig.greetingPrefix}</span>
-              <span
-                className="inline-flex items-center shrink-0"
-                dangerouslySetInnerHTML={{ __html: devBadgeSvg }}
-              />
-              <span>I&apos;m {codingRoomConfig.name}</span>
-            </h2>
+            <div
+              data-testid="readme-preview-hero-title"
+              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+              dangerouslySetInnerHTML={{ __html: heroTitleSvg }}
+            />
             <div className="w-full rounded-xl overflow-hidden border border-slate-800/70">
               <img
                 src="/assets/custom-profile/coding-room.gif"
@@ -140,6 +138,7 @@ export function ReadmePreview({
                 className="w-full h-auto block [image-rendering:pixelated]"
               />
             </div>
+            <div className="h-[3px] w-full rounded-full bg-gradient-to-r from-[#FF512F] via-[#F09819] via-[#36D1DC] via-[#5B86E5] to-[#C084FC]" />
           </div>
 
           {/* Slot 1: Live Pure-Code Collector's Edition Card */}
@@ -166,6 +165,79 @@ export function ReadmePreview({
                 className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
                 dangerouslySetInnerHTML={{ __html: collectorSvg }}
               />
+            </div>
+          </div>
+
+          {/* Animated Colored-Font Bio & About Me */}
+          <div data-testid="readme-preview-bio" className="space-y-4">
+            <div
+              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+              dangerouslySetInnerHTML={{ __html: aboutBioSvg }}
+            />
+            <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#36D1DC]/40 text-[#36D1DC] font-semibold">
+                FOCUS: AI AGENTS
+              </span>
+              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#5B86E5]/40 text-[#7aa2f7] font-semibold">
+                BUILDING: ERA
+              </span>
+              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#F09819]/40 text-[#F09819] font-semibold">
+                FIELD: IT · MAKAUT
+              </span>
+              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#34D399]/40 text-[#34D399] font-semibold">
+                WEST BENGAL, INDIA
+              </span>
+            </div>
+          </div>
+
+          {/* Animated Colored-Font Featured ERA & Public Projects */}
+          <div data-testid="readme-preview-projects" className="space-y-4">
+            <div
+              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+              dangerouslySetInnerHTML={{ __html: projectsShowcaseSvg }}
+            />
+            <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+              {[
+                { label: 'ERA AI Agent', href: 'https://era-ai-os.vercel.app', color: 'text-[#36D1DC] border-[#36D1DC]/40' },
+                { label: 'Finera (Android)', href: 'https://github.com/SailikNanda/finance-tracker', color: 'text-[#34D399] border-[#34D399]/40' },
+                { label: 'Aurora VidGrab', href: 'https://github.com/SailikNanda/Aurora-Vidgrab', color: 'text-[#F09819] border-[#F09819]/40' },
+                { label: 'ERA System Prompts', href: 'https://github.com/SailikNanda/ERA-System-Prompts', color: 'text-[#a5b4fc] border-[#818CF8]/40' },
+              ].map((repo) => (
+                <a
+                  key={repo.label}
+                  href={repo.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`px-3 py-1 rounded bg-[#0A101F] border ${repo.color} font-semibold hover:brightness-125 transition-all`}
+                >
+                  {repo.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Tech Stack & Exploring */}
+          <div className="space-y-3 text-center">
+            <h3
+              className={`text-lg font-bold font-display ${
+                isDark ? 'text-[#e6edf3]' : 'text-[#1f2328]'
+              }`}
+            >
+              Tech Stack &amp; What I&apos;m Exploring
+            </h3>
+            <p className={`text-xs font-mono ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+              Python · PyTorch · Git · GitHub · Linux · VS Code · HTML · JavaScript · React · Node.js · Cloudflare · Docker
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#36D1DC]/40 text-[#36D1DC]">
+                Machine Learning
+              </span>
+              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#5B86E5]/40 text-[#7aa2f7]">
+                Artificial Intelligence
+              </span>
+              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#F09819]/40 text-[#F09819]">
+                Voice-based Agent
+              </span>
             </div>
           </div>
 
@@ -219,35 +291,32 @@ export function ReadmePreview({
             />
           </div>
 
-          {/* Slot 6: Midnight Desk Closing Cinema Showcase */}
-          <div data-testid="readme-preview-card6" className="space-y-4 pt-2">
+          {/* Slot 6: Midnight Desk Closing Cinema Showcase + Connect With Me */}
+          <div data-testid="readme-preview-card6" className="space-y-5 pt-2">
             <div
               className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
               dangerouslySetInnerHTML={{ __html: midnightDeskSvg }}
             />
-            <p
-              className={`text-center text-sm ${
-                isDark ? 'text-[#58a6ff]' : 'text-[#0969da]'
-              }`}
-            >
-              <a
-                href="https://github.com/SailikNanda"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:underline"
+            <div className="h-[3px] w-full rounded-full bg-gradient-to-r from-[#FF512F] via-[#F09819] via-[#36D1DC] via-[#5B86E5] to-[#C084FC]" />
+            <div className="space-y-3 text-center">
+              <h3
+                className={`text-base font-bold font-display ${
+                  isDark ? 'text-[#e6edf3]' : 'text-[#1f2328]'
+                }`}
               >
-                GitHub
-              </a>{' '}
-              <span className={isDark ? 'text-[#8b949e]' : 'text-[#656d76]'}>·</span>{' '}
-              <a
-                href="https://era-ai-os.vercel.app"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:underline"
-              >
-                Website
-              </a>
-            </p>
+                Connect With Me
+              </h3>
+              <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+                <a href="https://instagram.com/sailiknanda" target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded bg-[#0A101F] border border-[#F09819]/40 text-[#F09819] font-semibold hover:brightness-125">Instagram</a>
+                <a href="https://www.linkedin.com/in/sailiknanda" target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded bg-[#0A66C2] text-white font-semibold hover:brightness-110">LinkedIn</a>
+                <a href="mailto:sailiknanda53@gmail.com" className="px-3 py-1.5 rounded bg-[#0A101F] border border-[#36D1DC]/40 text-[#36D1DC] font-semibold hover:brightness-125">Gmail</a>
+                <a href="https://github.com/SailikNanda" target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded bg-[#0A101F] border border-[#5B86E5]/40 text-[#7aa2f7] font-semibold hover:brightness-125">GitHub</a>
+                <a href="https://era-ai-os.vercel.app" target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded bg-[#0A101F] border border-[#F09819]/40 text-[#F09819] font-semibold hover:brightness-125">Website</a>
+              </div>
+              <p className={`text-xs ${isDark ? 'text-[#8b949e]' : 'text-[#656d76]'}`}>
+                Thanks for stopping by — please feel free to explore the repositories.
+              </p>
+            </div>
           </div>
         </div>
       </div>

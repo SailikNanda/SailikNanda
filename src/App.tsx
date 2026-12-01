@@ -47,7 +47,7 @@ import {
 } from './lib/exportTemplates';
 
 export function App() {
-  const [activeSection, setActiveSection] = useState<NavSectionId>('card-6');
+  const [activeSection, setActiveSection] = useState<NavSectionId>('readme-preview');
   const [cardConfig, setCardConfig] = useState<CollectorCardConfig>(DEFAULT_SAILIK_CONFIG);
   const [cityConfig, setCityConfig] = useState<CityCardConfig>(DEFAULT_CITY_CONFIG);
   const [activityConfig, setActivityConfig] = useState<ActivityCardConfig>(DEFAULT_ACTIVITY_CONFIG);

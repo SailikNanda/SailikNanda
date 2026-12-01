@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="148" viewBox="0 0 960 148" fill="none" role="img" aria-label="Hey I'm Sailik Nanda">
+  <style>
+    .ht-word { animation: htFloat 3.6s ease-in-out infinite; }
+    @keyframes htFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3.5px); }
+    }
+    .ht-wave { transform-origin: 18px 20px; animation: htWaveTilt 2.8s ease-in-out infinite; }
+    @keyframes htWaveTilt {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-7deg) scale(1.06); }
+      60% { transform: rotate(6deg) scale(1.06); }
+    }
+    .ht-sub { animation: htSubGlow 3.2s ease-in-out infinite; }
+    @keyframes htSubGlow {
+      0%, 100% { opacity: 0.82; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ht-word, .ht-wave, .ht-sub { animation: none !important; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="htTextGrad" x1="80" y1="0" x2="880" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="reflect">
+      <stop offset="0%" stop-color="#36d1dc"/>
+      <stop offset="26%" stop-color="#60a5fa"/>
+      <stop offset="52%" stop-color="#c084fc"/>
+      <stop offset="76%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#36d1dc"/>
+      <animate attributeName="x1" values="-360;960;-360" dur="5.2s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="240;1560;240" dur="5.2s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="htUnderlineGrad" x1="120" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="reflect">
+      <stop offset="0%" stop-color="#ff512f"/>
+      <stop offset="30%" stop-color="#f09819"/>
+      <stop offset="60%" stop-color="#36d1dc"/>
+      <stop offset="85%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#ff512f"/>
+      <animate attributeName="x1" values="-200;960;-200" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="260;1420;260" dur="4.2s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="htGlow" x="-10%" y="-25%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g class="ht-word">
+    <text x="274" y="76" text-anchor="end" font-family="'Space Grotesk','Segoe UI','Trebuchet MS',system-ui,sans-serif" font-size="56" font-weight="800" fill="url(#htTextGrad)" fill-opacity="0.34" filter="url(#htGlow)" letter-spacing="-1.2">Hey</text>
+    <text x="352" y="76" text-anchor="start" font-family="'Space Grotesk','Segoe UI','Trebuchet MS',system-ui,sans-serif" font-size="56" font-weight="800" fill="url(#htTextGrad)" fill-opacity="0.34" filter="url(#htGlow)" letter-spacing="-1.2">I'm Sailik Nanda</text>
+    <text x="274" y="76" text-anchor="end" font-family="'Space Grotesk','Segoe UI','Trebuchet MS',system-ui,sans-serif" font-size="56" font-weight="800" fill="url(#htTextGrad)" letter-spacing="-1.2">Hey</text>
+    <text x="352" y="76" text-anchor="start" font-family="'Space Grotesk','Segoe UI','Trebuchet MS',system-ui,sans-serif" font-size="56" font-weight="800" fill="url(#htTextGrad)" letter-spacing="-1.2">I'm Sailik Nanda</text>
+    <g transform="translate(286, 29) scale(1.48)">
+      <g class="ht-wave">
+        <path d="M18 4 C12 4 8 8.5 8 14 L8 18 L28 18 L28 14 C28 8.5 24 4 18 4 Z" fill="#38bdf8"/>
+        <circle cx="18" cy="14" r="5.5" fill="#fde2c8"/>
+        <rect x="13" y="12.5" width="4" height="2.6" rx="1" stroke="#1e293b" stroke-width="1.3" fill="#ffffff"/>
+        <rect x="19" y="12.5" width="4" height="2.6" rx="1" stroke="#1e293b" stroke-width="1.3" fill="#ffffff"/>
+        <line x1="17" y1="13.8" x2="19" y2="13.8" stroke="#1e293b" stroke-width="1.1"/>
+        <path d="M8 24 C8 20.5 11.5 18.5 18 18.5 C24.5 18.5 28 20.5 28 24 L29 30 L7 30 Z" fill="#6366f1"/>
+        <rect x="10" y="21.5" width="16" height="10" rx="1.8" fill="#e2e8f0" stroke="#475569" stroke-width="1.1"/>
+        <circle cx="18" cy="26.5" r="1.5" fill="#38bdf8"/>
+        <rect x="7" y="31.2" width="22" height="2.2" rx="1.1" fill="#94a3b8"/>
+      </g>
+    </g>
+  </g>
+  <rect x="150" y="96" width="660" height="3.5" rx="1.75" fill="url(#htUnderlineGrad)"/>
+  <text class="ht-sub" x="480" y="128" text-anchor="middle" font-family="'JetBrains Mono','Fira Code',ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="1.4">
+    <tspan fill="#36d1dc">B.TECH · MAKAUT (IT)</tspan>
+    <tspan fill="#475569">  ✦  </tspan>
+    <tspan fill="#c084fc">AI AGENT BUILDER</tspan>
+    <tspan fill="#475569">  ✦  </tspan>
+    <tspan fill="#fbbf24">CREATOR OF ERA</tspan>
+  </text>
+</svg>
