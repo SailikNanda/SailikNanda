@@ -178,7 +178,7 @@ export function renderCityCardSvg(config: CityCardConfig): string {
         const h = 7 + (Math.pow(count, 0.84) / denom) * maxHeight;
         const baseDrop = 3.5;
         const waveProgress = Math.max(0, w - firstActiveWeek) / activeSpan;
-        const delayMs = Math.round(110 + waveProgress * 1100 + d * 28);
+        const delayMs = Math.round(80 + waveProgress * 960 + d * 24);
 
         const towerPolys = [
           `<polygon points="${fmtPoints([
@@ -225,14 +225,25 @@ export function renderCityCardSvg(config: CityCardConfig): string {
   const animationStyle = isAnimated
     ? `<style>
     .city-bldg {
-      animation: cityRise 920ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: cityRise 6400ms linear infinite both;
     }
     @keyframes cityRise {
       0% {
         transform: translateY(var(--rise-y));
+        animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      16% {
+        transform: translateY(0px);
+      }
+      62% {
+        transform: translateY(0px);
+        animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.35);
+      }
+      78% {
+        transform: translateY(var(--rise-y));
       }
       100% {
-        transform: translateY(0px);
+        transform: translateY(var(--rise-y));
       }
     }
     @media (prefers-reduced-motion: reduce) {

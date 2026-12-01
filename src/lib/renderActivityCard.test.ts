@@ -34,6 +34,7 @@ test('renderActivityCardSvg emits valid aurora SVG matching Pic #3 labels and 53
   assert.match(svg, />Less<\/text>/);
   assert.match(svg, />More<\/text>/);
   assert.match(svg, /@keyframes cellPop/);
+  assert.match(svg, /animation:\s*cellPop\s+5800ms\s+linear\s+infinite\s+both/);
   assert.match(svg, /class="act-cell"/);
   assert.match(svg, /#2ad0ff/);
 });

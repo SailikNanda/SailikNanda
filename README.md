@@ -14,10 +14,10 @@
 </p>
 
 <p align="center">
+  <a href="#the-city-i-built-this-year">3D City</a> &nbsp;·&nbsp;
   <a href="#about-me">About</a> &nbsp;·&nbsp;
   <a href="#featured--public-projects">Projects</a> &nbsp;·&nbsp;
   <a href="#tech-stack">Tech Stack</a> &nbsp;·&nbsp;
-  <a href="#the-city-i-built-this-year">3D City</a> &nbsp;·&nbsp;
   <a href="#github-statistics">Statistics</a> &nbsp;·&nbsp;
   <a href="#contribution-snake">Snake</a> &nbsp;·&nbsp;
   <a href="#connect-with-me">Connect</a>
@@ -32,6 +32,26 @@
 <p align="center">
   <img src="./assets/custom-profile/collector.svg" width="100%" alt="Sailik Nanda Collector's Edition Profile Card" />
 </p>
+
+## The city I built this year
+
+<p align="center">
+  <img src="./assets/custom-profile/city.svg" width="100%" alt="The city I built this year — isometric contribution city" />
+</p>
+
+<p align="center">
+  <img src="./assets/custom-profile/activity.svg" width="100%" alt="Contribution Activity" />
+</p>
+
+<p align="center">
+  <img src="./assets/custom-profile/behind.svg" width="100%" alt="Behind the Scenes — 26 weeks" />
+</p>
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:FF512F,25:F09819,50:36D1DC,75:5B86E5,100:C084FC&height=3&width=860" alt="" width="860" height="3" />
+</div>
+
+<br/>
 
 <a id="about-me"></a>
 
@@ -92,24 +112,6 @@
 </div>
 
 <br/>
-
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:FF512F,25:F09819,50:36D1DC,75:5B86E5,100:C084FC&height=3&width=860" alt="" width="860" height="3" />
-</div>
-
-## The city I built this year
-
-<p align="center">
-  <img src="./assets/custom-profile/city.svg" width="100%" alt="The city I built this year — isometric contribution city" />
-</p>
-
-<p align="center">
-  <img src="./assets/custom-profile/activity.svg" width="100%" alt="Contribution Activity" />
-</p>
-
-<p align="center">
-  <img src="./assets/custom-profile/behind.svg" width="100%" alt="Behind the Scenes — 26 weeks" />
-</p>
 
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=rect&color=0:FF512F,25:F09819,50:36D1DC,75:5B86E5,100:C084FC&height=3&width=860" alt="" width="860" height="3" />

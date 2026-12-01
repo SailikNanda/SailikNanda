@@ -354,7 +354,7 @@ def render_city_card(
                 h = 7.0 + ((count ** 0.84) / denom) * max_tower_height
                 base_drop = 3.5
                 wave_progress = max(0, w - first_active_week) / active_span
-                delay_ms = round(110 + wave_progress * 1100 + d * 28)
+                delay_ms = round(80 + wave_progress * 960 + d * 24)
                 clip_id = f"bc-{w}-{d}"
                 clip_defs.append(
                     f'<clipPath id="{clip_id}"><polygon points="{fmt_pts([(lx - 0.8, ty - h - 8), (rx + 0.8, ty - h - 8), (rx + 0.8, ry + base_drop + 0.6), (bx, by + base_drop + 0.6), (lx - 0.8, ly + base_drop + 0.6)])}"/></clipPath>'
@@ -382,11 +382,14 @@ def render_city_card(
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="464" viewBox="0 0 960 464" fill="none" role="img" aria-label="{esc(handle)} Contribution City — {total:,} contributions in the last year">
   <style>
     .city-bldg {{
-      animation: cityRise 920ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: cityRise 6400ms linear infinite both;
     }}
     @keyframes cityRise {{
-      0% {{ transform: translateY(var(--rise-y)); }}
-      100% {{ transform: translateY(0px); }}
+      0% {{ transform: translateY(var(--rise-y)); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }}
+      16% {{ transform: translateY(0px); }}
+      62% {{ transform: translateY(0px); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.35); }}
+      78% {{ transform: translateY(var(--rise-y)); }}
+      100% {{ transform: translateY(var(--rise-y)); }}
     }}
     @media (prefers-reduced-motion: reduce) {{
       .city-bldg {{ animation: none !important; transform: none !important; }}
@@ -485,6 +488,9 @@ def render_activity_card(
                 cy = y + cell_size / 2
                 glow = ' filter="url(#peakCellGlow)"' if level == 4 else ""
                 cells.append(
+                    f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell_size}" height="{cell_size}" rx="{cell_rx}" fill="{ACTIVITY_LEVEL_COLORS[0]}" fill-opacity="0.82"/>'
+                )
+                cells.append(
                     f'<rect class="act-cell" x="{x:.1f}" y="{y:.1f}" width="{cell_size}" height="{cell_size}" rx="{cell_rx}" fill="{fill}"{glow} style="transform-origin:{cx:.1f}px {cy:.1f}px;animation-delay:{delay_ms}ms"/>'
                 )
 
@@ -505,13 +511,16 @@ def render_activity_card(
   <style>
     .act-cell {{
       transform-box: view-box;
-      animation: cellPop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: cellPop 5800ms linear infinite both;
       transition: filter 160ms ease;
     }}
     .act-cell:hover {{ filter: brightness(1.28); }}
     @keyframes cellPop {{
-      0% {{ transform: scale(0.72); opacity: 0.35; }}
-      100% {{ transform: scale(1); opacity: 1; }}
+      0% {{ transform: scale(0.28); opacity: 0; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }}
+      12% {{ transform: scale(1); opacity: 1; }}
+      62% {{ transform: scale(1); opacity: 1; animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.35); }}
+      76% {{ transform: scale(0.28); opacity: 0; }}
+      100% {{ transform: scale(0.28); opacity: 0; }}
     }}
     @media (prefers-reduced-motion: reduce) {{
       .act-cell {{ animation: none !important; transform: none !important; opacity: 1 !important; }}
@@ -664,6 +673,9 @@ def render_behind_card(
                 glow_attr = ' filter="url(#goldPeakGlow)"' if level == 4 else ""
                 if animated:
                     cells.append(
+                        f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell_size}" height="{cell_size}" rx="{cell_rx}" fill="{BEHIND_GOLD_COLORS[0]}" fill-opacity="0.9"/>'
+                    )
+                    cells.append(
                         f'<rect class="bts-cell" x="{x:.1f}" y="{y:.1f}" width="{cell_size}" height="{cell_size}" rx="{cell_rx}" fill="{fill}"{glow_attr} style="transform-origin:{cx:.1f}px {cy:.1f}px;animation-delay:{delay_ms}ms"/>'
                     )
                 else:
@@ -679,7 +691,7 @@ def render_behind_card(
         """<style>
     .bts-cell {
       transform-box: view-box;
-      animation: goldReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: goldReveal 5800ms linear infinite both;
       transition: filter 160ms ease;
     }
     .bts-cell:hover {
@@ -687,12 +699,26 @@ def render_behind_card(
     }
     @keyframes goldReveal {
       0% {
-        transform: scale(0.74);
-        opacity: 0.38;
+        transform: scale(0.28);
+        opacity: 0;
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
       }
-      100% {
+      12% {
         transform: scale(1);
         opacity: 1;
+      }
+      62% {
+        transform: scale(1);
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.35);
+      }
+      76% {
+        transform: scale(0.28);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(0.28);
+        opacity: 0;
       }
     }
     @media (prefers-reduced-motion: reduce) {

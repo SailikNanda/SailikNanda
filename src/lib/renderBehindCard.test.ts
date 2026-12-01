@@ -36,6 +36,7 @@ test('renderBehindCardSvg emits valid cinema gold SVG matching Pic #4 labels and
   assert.match(svg, /SCENES THIS YEAR/);
   assert.match(svg, /1,913/);
   assert.match(svg, /@keyframes goldReveal/);
+  assert.match(svg, /animation:\s*goldReveal\s+5800ms\s+linear\s+infinite\s+both/);
   assert.match(svg, /#f5d87e/);
 });
 

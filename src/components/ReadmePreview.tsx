@@ -168,6 +168,58 @@ export function ReadmePreview({
             </div>
           </div>
 
+          {/* Slot 2: Live Pure-Code Contribution City */}
+          <div data-testid="readme-preview-city-section" className="space-y-4">
+            <div
+              className={`pb-2 border-b flex items-center justify-between gap-3 ${
+                isDark ? 'border-[#21262d]' : 'border-[#d8dee4]'
+              }`}
+            >
+              <h2
+                className={`text-2xl font-bold font-display ${
+                  isDark ? 'text-[#e6edf3]' : 'text-[#1f2328]'
+                }`}
+              >
+                The city I built this year
+              </h2>
+              <button
+                type="button"
+                onClick={() => setCityReplayKey((k) => k + 1)}
+                className={`px-2.5 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 ${
+                  isDark
+                    ? 'border-[#30363d] text-cyan-300 hover:bg-[#21262d]'
+                    : 'border-[#d0d7de] text-cyan-700 hover:bg-[#f6f8fa]'
+                }`}
+              >
+                <Play className="w-3 h-3" aria-hidden="true" />
+                <span>Replay Rise</span>
+              </button>
+            </div>
+            <div
+              key={cityReplayKey}
+              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+              dangerouslySetInnerHTML={{ __html: citySvg }}
+            />
+          </div>
+
+          {/* Slot 3: Live Pure-Code Contribution Activity */}
+          <div className="space-y-2">
+            <div
+              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+              dangerouslySetInnerHTML={{ __html: activitySvg }}
+            />
+          </div>
+
+          {/* Slot 4: Live Pure-Code Behind the Scenes */}
+          <div className="space-y-2">
+            <div
+              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+              dangerouslySetInnerHTML={{ __html: behindSvg }}
+            />
+          </div>
+
+          <div className="h-[3px] w-full rounded-full bg-gradient-to-r from-[#FF512F] via-[#F09819] via-[#36D1DC] via-[#5B86E5] to-[#C084FC]" />
+
           {/* Animated Colored-Font Bio & About Me */}
           <div data-testid="readme-preview-bio" className="space-y-4">
             <div
@@ -239,56 +291,6 @@ export function ReadmePreview({
                 Voice-based Agent
               </span>
             </div>
-          </div>
-
-          {/* Slot 2: Live Pure-Code Contribution City */}
-          <div className="space-y-4">
-            <div
-              className={`pb-2 border-b flex items-center justify-between gap-3 ${
-                isDark ? 'border-[#21262d]' : 'border-[#d8dee4]'
-              }`}
-            >
-              <h2
-                className={`text-2xl font-bold font-display ${
-                  isDark ? 'text-[#e6edf3]' : 'text-[#1f2328]'
-                }`}
-              >
-                The city I built this year
-              </h2>
-              <button
-                type="button"
-                onClick={() => setCityReplayKey((k) => k + 1)}
-                className={`px-2.5 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 ${
-                  isDark
-                    ? 'border-[#30363d] text-cyan-300 hover:bg-[#21262d]'
-                    : 'border-[#d0d7de] text-cyan-700 hover:bg-[#f6f8fa]'
-                }`}
-              >
-                <Play className="w-3 h-3" aria-hidden="true" />
-                <span>Replay Rise</span>
-              </button>
-            </div>
-            <div
-              key={cityReplayKey}
-              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
-              dangerouslySetInnerHTML={{ __html: citySvg }}
-            />
-          </div>
-
-          {/* Slot 3: Live Pure-Code Contribution Activity */}
-          <div className="space-y-2">
-            <div
-              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
-              dangerouslySetInnerHTML={{ __html: activitySvg }}
-            />
-          </div>
-
-          {/* Slot 4: Live Pure-Code Behind the Scenes */}
-          <div className="space-y-2">
-            <div
-              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
-              dangerouslySetInnerHTML={{ __html: behindSvg }}
-            />
           </div>
 
           {/* Slot 6: Midnight Desk Closing Cinema Showcase + Connect With Me */}

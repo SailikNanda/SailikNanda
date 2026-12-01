@@ -100,6 +100,7 @@ export function renderActivityCardSvg(config: ActivityCardConfig): string {
         const glowAttr = level === 4 ? ' filter="url(#peakCellGlow)"' : '';
         if (isAnimated) {
           cells.push(
+            `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cellSize}" height="${cellSize}" rx="${cellRx}" fill="${ACTIVITY_LEVEL_COLORS[0]}" fill-opacity="0.82"/>`,
             `<rect class="act-cell" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cellSize}" height="${cellSize}" rx="${cellRx}" fill="${fill}"${glowAttr} style="transform-origin:${cx}px ${cy}px;animation-delay:${delayMs}ms"/>`
           );
         } else {
@@ -125,7 +126,7 @@ export function renderActivityCardSvg(config: ActivityCardConfig): string {
     ? `<style>
     .act-cell {
       transform-box: view-box;
-      animation: cellPop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: cellPop 5800ms linear infinite both;
       transition: filter 160ms ease;
     }
     .act-cell:hover {
@@ -133,12 +134,26 @@ export function renderActivityCardSvg(config: ActivityCardConfig): string {
     }
     @keyframes cellPop {
       0% {
-        transform: scale(0.72);
-        opacity: 0.35;
+        transform: scale(0.28);
+        opacity: 0;
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
       }
-      100% {
+      12% {
         transform: scale(1);
         opacity: 1;
+      }
+      62% {
+        transform: scale(1);
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.35);
+      }
+      76% {
+        transform: scale(0.28);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(0.28);
+        opacity: 0;
       }
     }
     @media (prefers-reduced-motion: reduce) {

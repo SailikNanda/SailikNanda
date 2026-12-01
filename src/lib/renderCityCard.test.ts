@@ -45,6 +45,7 @@ test('renderCityCardSvg emits valid SVG with all Image #2 labels and isometric p
   assert.match(svg, /@sailiknanda/);
   assert.match(svg, /<polygon points=/);
   assert.match(svg, /@keyframes cityRise/);
+  assert.match(svg, /animation:\s*cityRise\s+6400ms\s+linear\s+infinite\s+both/);
   assert.match(svg, /translateY\(var\(--rise-y\)\)/);
   assert.match(svg, /clip-path="url\(#bc-/);
   assert.doesNotMatch(svg, /opacity:\s*0/);

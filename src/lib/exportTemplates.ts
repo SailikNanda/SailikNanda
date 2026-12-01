@@ -91,14 +91,6 @@ export const README_SNIPPET = `<p align="center">
   <img src="./assets/custom-profile/collector.svg" width="100%" alt="Sailik Nanda Collector's Edition Profile Card" />
 </p>
 
-<p align="center">
-  <img src="./assets/custom-profile/about-bio.svg" width="100%" alt="About Sailik Nanda — Animated Bio Card" />
-</p>
-
-<p align="center">
-  <img src="./assets/custom-profile/projects-showcase.svg" width="100%" alt="Featured ERA & Public Projects Showcase" />
-</p>
-
 ## The city I built this year
 
 <p align="center">
@@ -111,6 +103,14 @@ export const README_SNIPPET = `<p align="center">
 
 <p align="center">
   <img src="./assets/custom-profile/behind.svg" width="100%" alt="Behind the Scenes — 26 weeks" />
+</p>
+
+<p align="center">
+  <img src="./assets/custom-profile/about-bio.svg" width="100%" alt="About Sailik Nanda — Animated Bio Card" />
+</p>
+
+<p align="center">
+  <img src="./assets/custom-profile/projects-showcase.svg" width="100%" alt="Featured ERA & Public Projects Showcase" />
 </p>
 
 <p align="center">

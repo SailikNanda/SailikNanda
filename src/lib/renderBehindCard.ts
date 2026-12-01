@@ -110,6 +110,7 @@ export function renderBehindCardSvg(config: BehindCardConfig): string {
         const glowAttr = level === 4 ? ' filter="url(#goldPeakGlow)"' : '';
         if (isAnimated) {
           cells.push(
+            `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cellSize}" height="${cellSize}" rx="${cellRx}" fill="${BEHIND_GOLD_COLORS[0]}" fill-opacity="0.9"/>`,
             `<rect class="bts-cell" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cellSize}" height="${cellSize}" rx="${cellRx}" fill="${fill}"${glowAttr} style="transform-origin:${cx}px ${cy}px;animation-delay:${delayMs}ms"/>`
           );
         } else {
@@ -133,7 +134,7 @@ export function renderBehindCardSvg(config: BehindCardConfig): string {
     ? `<style>
     .bts-cell {
       transform-box: view-box;
-      animation: goldReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: goldReveal 5800ms linear infinite both;
       transition: filter 160ms ease;
     }
     .bts-cell:hover {
@@ -141,12 +142,26 @@ export function renderBehindCardSvg(config: BehindCardConfig): string {
     }
     @keyframes goldReveal {
       0% {
-        transform: scale(0.74);
-        opacity: 0.38;
+        transform: scale(0.28);
+        opacity: 0;
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
       }
-      100% {
+      12% {
         transform: scale(1);
         opacity: 1;
+      }
+      62% {
+        transform: scale(1);
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.35);
+      }
+      76% {
+        transform: scale(0.28);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(0.28);
+        opacity: 0;
       }
     }
     @media (prefers-reduced-motion: reduce) {
