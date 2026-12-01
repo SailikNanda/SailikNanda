@@ -14,7 +14,10 @@ import {
   renderAboutBioSvg,
   renderHeroTitleSvg,
   renderProjectsShowcaseSvg,
+  renderSkillsShowcaseSvg,
+  type BioShowcaseConfig,
 } from '../lib/renderBioShowcase';
+import { Tilt3DCard } from './Tilt3DCard';
 
 interface ReadmePreviewProps {
   config: CollectorCardConfig;
@@ -23,6 +26,7 @@ interface ReadmePreviewProps {
   behindConfig: BehindCardConfig;
   codingRoomConfig: CodingRoomConfig;
   midnightDeskConfig: MidnightDeskConfig;
+  bioConfig?: BioShowcaseConfig;
 }
 
 export function ReadmePreview({
@@ -32,6 +36,7 @@ export function ReadmePreview({
   behindConfig,
   codingRoomConfig,
   midnightDeskConfig,
+  bioConfig = DEFAULT_BIO_SHOWCASE_CONFIG,
 }: ReadmePreviewProps) {
   const [githubTheme, setGithubTheme] = useState<'dark' | 'light'>('dark');
   const [cityReplayKey, setCityReplayKey] = useState(0);
@@ -41,9 +46,24 @@ export function ReadmePreview({
   const activitySvg = useMemo(() => renderActivityCardSvg(activityConfig), [activityConfig]);
   const behindSvg = useMemo(() => renderBehindCardSvg(behindConfig), [behindConfig]);
   const midnightDeskSvg = useMemo(() => renderMidnightDeskSvg(midnightDeskConfig), [midnightDeskConfig]);
-  const aboutBioSvg = useMemo(() => renderAboutBioSvg(DEFAULT_BIO_SHOWCASE_CONFIG), []);
+  const aboutBioSvg = useMemo(() => renderAboutBioSvg(bioConfig), [bioConfig]);
   const heroTitleSvg = useMemo(() => renderHeroTitleSvg(codingRoomConfig.name, true), [codingRoomConfig.name]);
-  const projectsShowcaseSvg = useMemo(() => renderProjectsShowcaseSvg(true), []);
+  const projectsShowcaseSvg = useMemo(
+    () =>
+      renderProjectsShowcaseSvg({
+        animated: bioConfig.animated,
+        finish: bioConfig.finish,
+      }),
+    [bioConfig.animated, bioConfig.finish]
+  );
+  const skillsShowcaseSvg = useMemo(
+    () =>
+      renderSkillsShowcaseSvg({
+        animated: bioConfig.animated,
+        finish: bioConfig.finish,
+      }),
+    [bioConfig.animated, bioConfig.finish]
+  );
 
   const isDark = githubTheme === 'dark';
   const collectorAnimated = config.animated !== false;
@@ -220,77 +240,58 @@ export function ReadmePreview({
 
           <div className="h-[3px] w-full rounded-full bg-gradient-to-r from-[#FF512F] via-[#F09819] via-[#36D1DC] via-[#5B86E5] to-[#C084FC]" />
 
-          {/* Animated Colored-Font Bio & About Me */}
+          {/* 3D Luxury Animated About Me */}
           <div data-testid="readme-preview-bio" className="space-y-4">
-            <div
-              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
-              dangerouslySetInnerHTML={{ __html: aboutBioSvg }}
-            />
-            <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
-              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#36D1DC]/40 text-[#36D1DC] font-semibold">
-                FOCUS: AI AGENTS
-              </span>
-              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#5B86E5]/40 text-[#7aa2f7] font-semibold">
-                BUILDING: ERA
-              </span>
-              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#F09819]/40 text-[#F09819] font-semibold">
-                FIELD: IT · MAKAUT
-              </span>
-              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#34D399]/40 text-[#34D399] font-semibold">
-                WEST BENGAL, INDIA
-              </span>
-            </div>
+            <Tilt3DCard enabled={bioConfig.animated}>
+              <div
+                className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+                dangerouslySetInnerHTML={{ __html: aboutBioSvg }}
+              />
+            </Tilt3DCard>
           </div>
 
-          {/* Animated Colored-Font Featured ERA & Public Projects */}
+          {/* 3D Luxury Animated Featured ERA & Public Projects */}
           <div data-testid="readme-preview-projects" className="space-y-4">
-            <div
-              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
-              dangerouslySetInnerHTML={{ __html: projectsShowcaseSvg }}
-            />
-            <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+            <Tilt3DCard enabled={bioConfig.animated}>
+              <div
+                className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+                dangerouslySetInnerHTML={{ __html: projectsShowcaseSvg }}
+              />
+            </Tilt3DCard>
+            <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono pt-1">
               {[
-                { label: 'ERA AI Agent', href: 'https://era-ai-os.vercel.app', color: 'text-[#36D1DC] border-[#36D1DC]/40' },
-                { label: 'Finera (Android)', href: 'https://github.com/SailikNanda/finance-tracker', color: 'text-[#34D399] border-[#34D399]/40' },
-                { label: 'Aurora VidGrab', href: 'https://github.com/SailikNanda/Aurora-Vidgrab', color: 'text-[#F09819] border-[#F09819]/40' },
-                { label: 'ERA System Prompts', href: 'https://github.com/SailikNanda/ERA-System-Prompts', color: 'text-[#a5b4fc] border-[#818CF8]/40' },
-              ].map((repo) => (
-                <a
-                  key={repo.label}
-                  href={repo.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`px-3 py-1 rounded bg-[#0A101F] border ${repo.color} font-semibold hover:brightness-125 transition-all`}
-                >
-                  {repo.label}
-                </a>
+                { label: 'ERA AI Agent', href: 'https://era-ai-os.vercel.app' },
+                { label: 'Finera (Android)', href: 'https://github.com/SailikNanda/finance-tracker' },
+                { label: 'Aurora VidGrab', href: 'https://github.com/SailikNanda/Aurora-Vidgrab' },
+                { label: 'ERA System Prompts', href: 'https://github.com/SailikNanda/ERA-System-Prompts' },
+              ].map((repo, idx) => (
+                <span key={repo.label} className="inline-flex items-center gap-4">
+                  {idx > 0 && (
+                    <span className="text-slate-600" aria-hidden="true">
+                      ·
+                    </span>
+                  )}
+                  <a
+                    href={repo.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-cyan-300 hover:text-white font-semibold underline-offset-4 hover:underline transition-colors"
+                  >
+                    {repo.label}
+                  </a>
+                </span>
               ))}
             </div>
           </div>
 
-          {/* Tech Stack & Exploring */}
-          <div className="space-y-3 text-center">
-            <h3
-              className={`text-lg font-bold font-display ${
-                isDark ? 'text-[#e6edf3]' : 'text-[#1f2328]'
-              }`}
-            >
-              Tech Stack &amp; What I&apos;m Exploring
-            </h3>
-            <p className={`text-xs font-mono ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-              Python · PyTorch · Git · GitHub · Linux · VS Code · HTML · JavaScript · React · Node.js · Cloudflare · Docker
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
-              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#36D1DC]/40 text-[#36D1DC]">
-                Machine Learning
-              </span>
-              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#5B86E5]/40 text-[#7aa2f7]">
-                Artificial Intelligence
-              </span>
-              <span className="px-3 py-1 rounded bg-[#0A101F] border border-[#F09819]/40 text-[#F09819]">
-                Voice-based Agent
-              </span>
-            </div>
+          {/* 3D Luxury Animated Skills & Tech Stack */}
+          <div data-testid="readme-preview-skills" className="space-y-4">
+            <Tilt3DCard enabled={bioConfig.animated}>
+              <div
+                className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+                dangerouslySetInnerHTML={{ __html: skillsShowcaseSvg }}
+              />
+            </Tilt3DCard>
           </div>
 
           {/* Slot 6: Midnight Desk Closing Cinema Showcase + Connect With Me */}

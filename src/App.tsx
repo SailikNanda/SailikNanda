@@ -7,6 +7,7 @@ import { ActivityCardStudio } from './components/ActivityCardStudio';
 import { BehindCardStudio } from './components/BehindCardStudio';
 import { CodingRoomStudio } from './components/CodingRoomStudio';
 import { MidnightDeskStudio } from './components/MidnightDeskStudio';
+import { LuxurySectionsStudio } from './components/LuxurySectionsStudio';
 import { ReadmePreview } from './components/ReadmePreview';
 import { ExportPanel } from './components/ExportPanel';
 import { UpcomingSlotView } from './components/UpcomingSlotView';
@@ -40,6 +41,11 @@ import {
   type MidnightDeskConfig,
 } from './lib/renderMidnightDesk';
 import {
+  DEFAULT_BIO_SHOWCASE_CONFIG,
+  renderSkillsShowcaseSvg,
+  type BioShowcaseConfig,
+} from './lib/renderBioShowcase';
+import {
   COMPONENT_SLOTS,
   imageUrlToDataUri,
   triggerFileDownload,
@@ -58,6 +64,7 @@ export function App() {
   const [midnightDeskConfig, setMidnightDeskConfig] = useState<MidnightDeskConfig>(
     DEFAULT_MIDNIGHT_DESK_CONFIG
   );
+  const [bioConfig, setBioConfig] = useState<BioShowcaseConfig>(DEFAULT_BIO_SHOWCASE_CONFIG);
   const [downloading, setDownloading] = useState(false);
 
   const downloadLabel =
@@ -71,7 +78,9 @@ export function App() {
             ? 'Download coding-room.gif'
             : activeSection === 'card-6'
               ? 'Download midnight-desk.svg'
-              : 'Download collector.svg';
+              : activeSection === 'card-7'
+                ? 'Download skills-showcase.svg'
+                : 'Download collector.svg';
 
   const handleQuickDownload = async () => {
     setDownloading(true);
@@ -96,6 +105,14 @@ export function App() {
           imageHref: embeddedImage,
         });
         triggerFileDownload('midnight-desk.svg', standaloneSvg);
+      } else if (activeSection === 'card-7') {
+        triggerFileDownload(
+          'skills-showcase.svg',
+          renderSkillsShowcaseSvg({
+            animated: bioConfig.animated,
+            finish: bioConfig.finish,
+          })
+        );
       } else {
         const embeddedAvatar = await imageUrlToDataUri(cardConfig.avatarHref);
         const standaloneSvg = renderCollectorCardSvg({
@@ -199,6 +216,13 @@ export function App() {
                 onReset={() => setMidnightDeskConfig(DEFAULT_MIDNIGHT_DESK_CONFIG)}
               />
             )}
+            {activeSection === 'card-7' && (
+              <LuxurySectionsStudio
+                config={bioConfig}
+                onChange={setBioConfig}
+                onReset={() => setBioConfig(DEFAULT_BIO_SHOWCASE_CONFIG)}
+              />
+            )}
             {activeUpcomingSlot && (
               <UpcomingSlotView
                 slot={activeUpcomingSlot}
@@ -213,6 +237,7 @@ export function App() {
                 behindConfig={behindConfig}
                 codingRoomConfig={codingRoomConfig}
                 midnightDeskConfig={midnightDeskConfig}
+                bioConfig={bioConfig}
               />
             )}
             {activeSection === 'export-push' && (
@@ -222,6 +247,7 @@ export function App() {
                 activityConfig={activityConfig}
                 behindConfig={behindConfig}
                 midnightDeskConfig={midnightDeskConfig}
+                bioConfig={bioConfig}
               />
             )}
           </div>

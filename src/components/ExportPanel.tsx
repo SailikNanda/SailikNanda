@@ -12,6 +12,13 @@ import { renderCityCardSvg, type CityCardConfig } from '../lib/renderCityCard';
 import { renderActivityCardSvg, type ActivityCardConfig } from '../lib/renderActivityCard';
 import { renderBehindCardSvg, type BehindCardConfig } from '../lib/renderBehindCard';
 import { renderMidnightDeskSvg, type MidnightDeskConfig } from '../lib/renderMidnightDesk';
+import {
+  DEFAULT_BIO_SHOWCASE_CONFIG,
+  renderAboutBioSvg,
+  renderProjectsShowcaseSvg,
+  renderSkillsShowcaseSvg,
+  type BioShowcaseConfig,
+} from '../lib/renderBioShowcase';
 
 interface ExportPanelProps {
   config: CollectorCardConfig;
@@ -19,6 +26,7 @@ interface ExportPanelProps {
   activityConfig: ActivityCardConfig;
   behindConfig: BehindCardConfig;
   midnightDeskConfig: MidnightDeskConfig;
+  bioConfig?: BioShowcaseConfig;
 }
 
 export function ExportPanel({
@@ -27,6 +35,7 @@ export function ExportPanel({
   activityConfig,
   behindConfig,
   midnightDeskConfig,
+  bioConfig = DEFAULT_BIO_SHOWCASE_CONFIG,
 }: ExportPanelProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -70,6 +79,30 @@ export function ExportPanel({
     const embeddedImage = await imageUrlToDataUri(midnightDeskConfig.imageHref);
     const svg = renderMidnightDeskSvg({ ...midnightDeskConfig, imageHref: embeddedImage });
     triggerFileDownload('midnight-desk.svg', svg);
+  };
+
+  const handleDownloadAboutSvg = () => {
+    triggerFileDownload('about-bio.svg', renderAboutBioSvg(bioConfig));
+  };
+
+  const handleDownloadProjectsSvg = () => {
+    triggerFileDownload(
+      'projects-showcase.svg',
+      renderProjectsShowcaseSvg({
+        animated: bioConfig.animated,
+        finish: bioConfig.finish,
+      })
+    );
+  };
+
+  const handleDownloadSkillsSvg = () => {
+    triggerFileDownload(
+      'skills-showcase.svg',
+      renderSkillsShowcaseSvg({
+        animated: bioConfig.animated,
+        finish: bioConfig.finish,
+      })
+    );
   };
 
   return (
@@ -205,6 +238,63 @@ export function ExportPanel({
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Download midnight-desk.svg</span>
+          </button>
+        </div>
+
+        <div className="p-5 rounded-xl border border-amber-300/35 bg-[#0e111a] flex flex-col justify-between gap-4">
+          <div>
+            <h2 className="text-sm font-semibold text-white font-display">
+              07A. about-bio.svg (3D Luxury About)
+            </h2>
+            <p className="mt-1 text-xs text-slate-400">
+              Drop into <code className="font-mono text-slate-300">assets/custom-profile/about-bio.svg</code>.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleDownloadAboutSvg}
+            className="px-4 py-2 rounded-lg bg-amber-300 text-slate-950 text-xs font-semibold hover:bg-amber-200 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 self-start"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Download about-bio.svg</span>
+          </button>
+        </div>
+
+        <div className="p-5 rounded-xl border border-amber-300/35 bg-[#0e111a] flex flex-col justify-between gap-4">
+          <div>
+            <h2 className="text-sm font-semibold text-white font-display">
+              07B. projects-showcase.svg (3D Luxury Projects)
+            </h2>
+            <p className="mt-1 text-xs text-slate-400">
+              Drop into <code className="font-mono text-slate-300">assets/custom-profile/projects-showcase.svg</code>.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleDownloadProjectsSvg}
+            className="px-4 py-2 rounded-lg bg-amber-300 text-slate-950 text-xs font-semibold hover:bg-amber-200 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 self-start"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Download projects-showcase.svg</span>
+          </button>
+        </div>
+
+        <div className="p-5 rounded-xl border border-amber-300/35 bg-[#0e111a] flex flex-col justify-between gap-4">
+          <div>
+            <h2 className="text-sm font-semibold text-white font-display">
+              07C. skills-showcase.svg (3D Luxury Skills)
+            </h2>
+            <p className="mt-1 text-xs text-slate-400">
+              Drop into <code className="font-mono text-slate-300">assets/custom-profile/skills-showcase.svg</code>.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleDownloadSkillsSvg}
+            className="px-4 py-2 rounded-lg bg-amber-300 text-slate-950 text-xs font-semibold hover:bg-amber-200 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 self-start"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Download skills-showcase.svg</span>
           </button>
         </div>
       </div>

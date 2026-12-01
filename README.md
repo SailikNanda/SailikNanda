@@ -56,15 +56,7 @@
 <a id="about-me"></a>
 
 <p align="center">
-  <img src="./assets/custom-profile/about-bio.svg" width="100%" alt="About Sailik Nanda — B.Tech Student at MAKAUT, Building ERA AI Agent, West Bengal, India" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Focus-AI%20Agents-36D1DC?style=for-the-badge&labelColor=0A101F" alt="Focus: AI Agents" height="28" />
-  <img src="https://img.shields.io/badge/Building-ERA-5B86E5?style=for-the-badge&labelColor=0A101F" alt="Building: ERA" height="28" />
-  <img src="https://img.shields.io/badge/Field-Information%20Technology-F09819?style=for-the-badge&labelColor=0A101F" alt="Field: Information Technology" height="28" />
-  <img src="https://img.shields.io/badge/Location-West%20Bengal%2C%20India-34D399?style=for-the-badge&labelColor=0A101F" alt="Location: West Bengal, India" height="28" />
-  <img src="https://img.shields.io/badge/Student-B.Tech%20%C2%B7%20MAKAUT-C084FC?style=for-the-badge&labelColor=0A101F" alt="Student: B.Tech MAKAUT" height="28" />
+  <img src="./assets/custom-profile/about-bio.svg" width="100%" alt="About Sailik Nanda — 3D Luxury Animated Profile Showcase" />
 </p>
 
 <div align="center">
@@ -76,7 +68,7 @@
 <a id="featured--public-projects"></a>
 
 <p align="center">
-  <img src="./assets/custom-profile/projects-showcase.svg" width="100%" alt="Featured Project ERA: Personal AI Agent and Public Projects: Finera, Aurora VidGrab, ERA System Prompts" />
+  <img src="./assets/custom-profile/projects-showcase.svg" width="100%" alt="Featured Project ERA & Public Projects — 3D Luxury Animated Showcase" />
 </p>
 
 <p align="center">
@@ -90,26 +82,13 @@
   <img src="https://capsule-render.vercel.app/api?type=rect&color=0:FF512F,25:F09819,50:36D1DC,75:5B86E5,100:C084FC&height=3&width=860" alt="" width="860" height="3" />
 </div>
 
+<br/>
+
 <a id="tech-stack"></a>
 
-### <img width="22" height="22" aria-hidden="true" src="https://api.iconify.design/lucide/cpu.svg?color=%2336D1DC" align="middle" alt="CPU icon"/> Tech Stack &amp; What I'm Exploring
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python,pytorch,git,github,linux,vscode,html,js,react,nodejs,cloudflare,docker&theme=light" />
-    <img src="https://skillicons.dev/icons?i=python,pytorch,git,github,linux,vscode,html,js,react,nodejs,cloudflare,docker&theme=dark" alt="Python, PyTorch, Git, GitHub, Linux, VS Code, HTML, JavaScript, React, Node.js, Cloudflare, Docker" loading="lazy" decoding="async" />
-  </picture>
-</div>
-
 <p align="center">
-  <sub><strong>Python</strong> &nbsp;·&nbsp; <strong>PyTorch</strong> &nbsp;·&nbsp; <strong>Git</strong> &nbsp;·&nbsp; <strong>GitHub</strong> &nbsp;·&nbsp; <strong>Linux</strong> &nbsp;·&nbsp; <strong>VS Code</strong> &nbsp;·&nbsp; <strong>HTML</strong> &nbsp;·&nbsp; <strong>JavaScript</strong> &nbsp;·&nbsp; <strong>React</strong> &nbsp;·&nbsp; <strong>Node.js</strong> &nbsp;·&nbsp; <strong>Cloudflare</strong> &nbsp;·&nbsp; <strong>Docker</strong></sub>
+  <img src="./assets/custom-profile/skills-showcase.svg" width="100%" alt="Skills & Tech Stack — 3D Luxury Animated Matrix" />
 </p>
-
-<div align="center">
-  <img src="https://img.shields.io/badge/Exploring-Machine%20Learning-36D1DC?style=for-the-badge&labelColor=0A101F" alt="Machine Learning" height="28" />&nbsp;
-  <img src="https://img.shields.io/badge/Exploring-Artificial%20Intelligence-5B86E5?style=for-the-badge&labelColor=0A101F" alt="Artificial Intelligence" height="28" />&nbsp;
-  <img src="https://img.shields.io/badge/Exploring-Voice--based%20Agent-F09819?style=for-the-badge&labelColor=0A101F" alt="Voice-based Agent" height="28" />
-</div>
 
 <br/>
 

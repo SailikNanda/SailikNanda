@@ -5,11 +5,12 @@ export type NavSectionId =
   | 'card-4'
   | 'card-5'
   | 'card-6'
+  | 'card-7'
   | 'readme-preview'
   | 'export-push';
 
 export interface ComponentSlotMeta {
-  id: 'card-1' | 'card-2' | 'card-3' | 'card-4' | 'card-5' | 'card-6';
+  id: 'card-1' | 'card-2' | 'card-3' | 'card-4' | 'card-5' | 'card-6' | 'card-7';
   index: number;
   title: string;
   targetFile: string;
@@ -73,6 +74,15 @@ export const COMPONENT_SLOTS: ComponentSlotMeta[] = [
     requestedPart: 'Cinema-framed Keep Coding · Keep Growing midnight developer desk showcase closing the profile.',
     notes: 'Placed right after Behind the Scenes to bridge your cool cyan/midnight cards and warm cinema-gold card into a cohesive finale.',
   },
+  {
+    id: 'card-7',
+    index: 7,
+    title: 'Luxury 3D About · Projects · Skills',
+    targetFile: 'assets/custom-profile/skills-showcase.svg',
+    status: 'ready',
+    requestedPart: '3D-animated luxury serif & calligraphic script SVG cards for About, Featured & Public Projects, and Skills & Tech Stack.',
+    notes: 'Embeds Cinzel, Parisienne, and Cormorant Garamond WOFF2 fonts directly inside each SVG with 7-layer physical 3D extrusion and smooth animations.',
+  },
 ];
 
 export const README_SNIPPET = `<p align="center">
@@ -106,11 +116,15 @@ export const README_SNIPPET = `<p align="center">
 </p>
 
 <p align="center">
-  <img src="./assets/custom-profile/about-bio.svg" width="100%" alt="About Sailik Nanda — Animated Bio Card" />
+  <img src="./assets/custom-profile/about-bio.svg" width="100%" alt="About Sailik Nanda — 3D Luxury Animated Bio Card" />
 </p>
 
 <p align="center">
-  <img src="./assets/custom-profile/projects-showcase.svg" width="100%" alt="Featured ERA & Public Projects Showcase" />
+  <img src="./assets/custom-profile/projects-showcase.svg" width="100%" alt="Featured ERA & Public Projects — 3D Luxury Animated Showcase" />
+</p>
+
+<p align="center">
+  <img src="./assets/custom-profile/skills-showcase.svg" width="100%" alt="Skills & Tech Stack — 3D Luxury Animated Matrix" />
 </p>
 
 <p align="center">
@@ -153,8 +167,8 @@ jobs:
           done
           exit 1`;
 
-export const GIT_PUSH_COMMANDS = `git add assets/custom-profile scripts/render_custom_profile.py scripts/custom-profile-readme.md .github/workflows/custom-profile.yml README.md
-git commit -m "Restore styled animated bio, projects, stats and unify with all 6 custom profile cards"
+export const GIT_PUSH_COMMANDS = `git add assets/custom-profile scripts/render_custom_profile.py scripts/luxury_fonts.json scripts/custom-profile-readme.md .github/workflows/custom-profile.yml README.md
+git commit -m "Upgrade About, Projects, and Skills to 3D luxury animated typography SVGs"
 git push origin main`;
 
 export async function imageUrlToDataUri(url: string): Promise<string> {
