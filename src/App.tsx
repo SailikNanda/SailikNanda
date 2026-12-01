@@ -4,6 +4,9 @@ import { Sidebar } from './components/Sidebar';
 import { CollectorCardStudio } from './components/CollectorCardStudio';
 import { CityCardStudio } from './components/CityCardStudio';
 import { ActivityCardStudio } from './components/ActivityCardStudio';
+import { BehindCardStudio } from './components/BehindCardStudio';
+import { CodingRoomStudio } from './components/CodingRoomStudio';
+import { MidnightDeskStudio } from './components/MidnightDeskStudio';
 import { ReadmePreview } from './components/ReadmePreview';
 import { ExportPanel } from './components/ExportPanel';
 import { UpcomingSlotView } from './components/UpcomingSlotView';
@@ -23,6 +26,20 @@ import {
   type ActivityCardConfig,
 } from './lib/renderActivityCard';
 import {
+  DEFAULT_BEHIND_CONFIG,
+  renderBehindCardSvg,
+  type BehindCardConfig,
+} from './lib/renderBehindCard';
+import {
+  DEFAULT_CODING_ROOM_CONFIG,
+  type CodingRoomConfig,
+} from './lib/renderCodingRoom';
+import {
+  DEFAULT_MIDNIGHT_DESK_CONFIG,
+  renderMidnightDeskSvg,
+  type MidnightDeskConfig,
+} from './lib/renderMidnightDesk';
+import {
   COMPONENT_SLOTS,
   imageUrlToDataUri,
   triggerFileDownload,
@@ -30,10 +47,17 @@ import {
 } from './lib/exportTemplates';
 
 export function App() {
-  const [activeSection, setActiveSection] = useState<NavSectionId>('card-3');
+  const [activeSection, setActiveSection] = useState<NavSectionId>('card-6');
   const [cardConfig, setCardConfig] = useState<CollectorCardConfig>(DEFAULT_SAILIK_CONFIG);
   const [cityConfig, setCityConfig] = useState<CityCardConfig>(DEFAULT_CITY_CONFIG);
   const [activityConfig, setActivityConfig] = useState<ActivityCardConfig>(DEFAULT_ACTIVITY_CONFIG);
+  const [behindConfig, setBehindConfig] = useState<BehindCardConfig>(DEFAULT_BEHIND_CONFIG);
+  const [codingRoomConfig, setCodingRoomConfig] = useState<CodingRoomConfig>(
+    DEFAULT_CODING_ROOM_CONFIG
+  );
+  const [midnightDeskConfig, setMidnightDeskConfig] = useState<MidnightDeskConfig>(
+    DEFAULT_MIDNIGHT_DESK_CONFIG
+  );
   const [downloading, setDownloading] = useState(false);
 
   const downloadLabel =
@@ -41,7 +65,13 @@ export function App() {
       ? 'Download city.svg'
       : activeSection === 'card-3'
         ? 'Download activity.svg'
-        : 'Download collector.svg';
+        : activeSection === 'card-4'
+          ? 'Download behind.svg'
+          : activeSection === 'card-5'
+            ? 'Download coding-room.gif'
+            : activeSection === 'card-6'
+              ? 'Download midnight-desk.svg'
+              : 'Download collector.svg';
 
   const handleQuickDownload = async () => {
     setDownloading(true);
@@ -50,6 +80,22 @@ export function App() {
         triggerFileDownload('city.svg', renderCityCardSvg(cityConfig));
       } else if (activeSection === 'card-3') {
         triggerFileDownload('activity.svg', renderActivityCardSvg(activityConfig));
+      } else if (activeSection === 'card-4') {
+        triggerFileDownload('behind.svg', renderBehindCardSvg(behindConfig));
+      } else if (activeSection === 'card-5') {
+        const link = document.createElement('a');
+        link.href = '/assets/custom-profile/coding-room.gif';
+        link.download = 'coding-room.gif';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } else if (activeSection === 'card-6') {
+        const embeddedImage = await imageUrlToDataUri(midnightDeskConfig.imageHref);
+        const standaloneSvg = renderMidnightDeskSvg({
+          ...midnightDeskConfig,
+          imageHref: embeddedImage,
+        });
+        triggerFileDownload('midnight-desk.svg', standaloneSvg);
       } else {
         const embeddedAvatar = await imageUrlToDataUri(cardConfig.avatarHref);
         const standaloneSvg = renderCollectorCardSvg({
@@ -132,6 +178,27 @@ export function App() {
                 onReset={() => setActivityConfig(DEFAULT_ACTIVITY_CONFIG)}
               />
             )}
+            {activeSection === 'card-4' && (
+              <BehindCardStudio
+                config={behindConfig}
+                onChange={setBehindConfig}
+                onReset={() => setBehindConfig(DEFAULT_BEHIND_CONFIG)}
+              />
+            )}
+            {activeSection === 'card-5' && (
+              <CodingRoomStudio
+                config={codingRoomConfig}
+                onChange={setCodingRoomConfig}
+                onReset={() => setCodingRoomConfig(DEFAULT_CODING_ROOM_CONFIG)}
+              />
+            )}
+            {activeSection === 'card-6' && (
+              <MidnightDeskStudio
+                config={midnightDeskConfig}
+                onChange={setMidnightDeskConfig}
+                onReset={() => setMidnightDeskConfig(DEFAULT_MIDNIGHT_DESK_CONFIG)}
+              />
+            )}
             {activeUpcomingSlot && (
               <UpcomingSlotView
                 slot={activeUpcomingSlot}
@@ -143,7 +210,9 @@ export function App() {
                 config={cardConfig}
                 cityConfig={cityConfig}
                 activityConfig={activityConfig}
-                onSelectSection={setActiveSection}
+                behindConfig={behindConfig}
+                codingRoomConfig={codingRoomConfig}
+                midnightDeskConfig={midnightDeskConfig}
               />
             )}
             {activeSection === 'export-push' && (
@@ -151,6 +220,8 @@ export function App() {
                 config={cardConfig}
                 cityConfig={cityConfig}
                 activityConfig={activityConfig}
+                behindConfig={behindConfig}
+                midnightDeskConfig={midnightDeskConfig}
               />
             )}
           </div>

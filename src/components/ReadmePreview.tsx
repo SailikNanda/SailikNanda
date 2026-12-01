@@ -3,20 +3,32 @@ import { Play } from 'lucide-react';
 import { renderCollectorCardSvg, type CollectorCardConfig } from '../lib/renderCollectorCard';
 import { renderCityCardSvg, type CityCardConfig } from '../lib/renderCityCard';
 import { renderActivityCardSvg, type ActivityCardConfig } from '../lib/renderActivityCard';
-import { COMPONENT_SLOTS, type NavSectionId } from '../lib/exportTemplates';
+import { renderBehindCardSvg, type BehindCardConfig } from '../lib/renderBehindCard';
+import {
+  renderDevIconSvg,
+  type CodingRoomConfig,
+} from '../lib/renderCodingRoom';
+import {
+  renderMidnightDeskSvg,
+  type MidnightDeskConfig,
+} from '../lib/renderMidnightDesk';
 
 interface ReadmePreviewProps {
   config: CollectorCardConfig;
   cityConfig: CityCardConfig;
   activityConfig: ActivityCardConfig;
-  onSelectSection: (id: NavSectionId) => void;
+  behindConfig: BehindCardConfig;
+  codingRoomConfig: CodingRoomConfig;
+  midnightDeskConfig: MidnightDeskConfig;
 }
 
 export function ReadmePreview({
   config,
   cityConfig,
   activityConfig,
-  onSelectSection,
+  behindConfig,
+  codingRoomConfig,
+  midnightDeskConfig,
 }: ReadmePreviewProps) {
   const [githubTheme, setGithubTheme] = useState<'dark' | 'light'>('dark');
   const [cityReplayKey, setCityReplayKey] = useState(0);
@@ -24,6 +36,9 @@ export function ReadmePreview({
   const collectorSvg = useMemo(() => renderCollectorCardSvg(config), [config]);
   const citySvg = useMemo(() => renderCityCardSvg(cityConfig), [cityConfig]);
   const activitySvg = useMemo(() => renderActivityCardSvg(activityConfig), [activityConfig]);
+  const behindSvg = useMemo(() => renderBehindCardSvg(behindConfig), [behindConfig]);
+  const midnightDeskSvg = useMemo(() => renderMidnightDeskSvg(midnightDeskConfig), [midnightDeskConfig]);
+  const devBadgeSvg = useMemo(() => renderDevIconSvg(32), []);
 
   const isDark = githubTheme === 'dark';
   const collectorAnimated = config.animated !== false;
@@ -58,7 +73,7 @@ export function ReadmePreview({
             Full GitHub Profile README Preview
           </h1>
           <p className="mt-1 text-sm text-slate-400">
-            Live assembly of all 5 profile components in GitHub&apos;s exact README column width (896px).
+            Live assembly of all 6 profile components in GitHub&apos;s exact README column width (896px).
           </p>
         </div>
 
@@ -100,29 +115,31 @@ export function ReadmePreview({
           }`}
         >
           <span>SailikNanda / README.md</span>
-          <span>3 of 5 final components installed</span>
+          <span>6 of 6 final components installed</span>
         </div>
 
         <div className="p-6 sm:p-10 max-w-[920px] mx-auto space-y-8">
-          {/* Slot 5: Intro Header + Artwork */}
-          <div
-            className={`rounded-xl border border-dashed p-5 text-center space-y-2 ${
-              isDark ? 'border-[#30363d] bg-[#161b22]/40' : 'border-[#d0d7de] bg-[#f6f8fa]'
-            }`}
-          >
-            <p className="text-lg font-bold font-display">
-              Hey I&apos;m {config.name}
-            </p>
-            <p className={`text-xs ${isDark ? 'text-[#8b949e]' : 'text-[#656d76]'}`}>
-              Component 05 · Upload Pic #5 to build the exact intro header &amp; hero illustration beneath it.
-            </p>
-            <button
-              type="button"
-              onClick={() => onSelectSection('card-5')}
-              className="mt-1 text-xs font-medium text-cyan-400 hover:underline"
+          {/* Slot 5: Intro Header + Exact Animated Coding Room GIF */}
+          <div data-testid="readme-preview-card5" className="space-y-4">
+            <h2
+              className={`pb-3 border-b flex items-center justify-center gap-2.5 text-2xl sm:text-3xl font-bold tracking-tight font-display ${
+                isDark ? 'border-[#21262d] text-[#f0f6fc]' : 'border-[#d8dee4] text-[#1f2328]'
+              }`}
             >
-              Inspect slot #5 details
-            </button>
+              <span>{codingRoomConfig.greetingPrefix}</span>
+              <span
+                className="inline-flex items-center shrink-0"
+                dangerouslySetInnerHTML={{ __html: devBadgeSvg }}
+              />
+              <span>I&apos;m {codingRoomConfig.name}</span>
+            </h2>
+            <div className="w-full rounded-xl overflow-hidden border border-slate-800/70">
+              <img
+                src="/assets/custom-profile/coding-room.gif"
+                alt="Animated pixel-art late-night coding room"
+                className="w-full h-auto block [image-rendering:pixelated]"
+              />
+            </div>
           </div>
 
           {/* Slot 1: Live Pure-Code Collector's Edition Card */}
@@ -194,35 +211,44 @@ export function ReadmePreview({
             />
           </div>
 
-          {/* Upcoming Slot 4 */}
-          {COMPONENT_SLOTS.filter((s) => s.index === 4).map((slot) => (
+          {/* Slot 4: Live Pure-Code Behind the Scenes */}
+          <div className="space-y-2">
             <div
-              key={slot.id}
-              className={`rounded-xl border border-dashed p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                isDark ? 'border-[#30363d] bg-[#161b22]/40' : 'border-[#d0d7de] bg-[#f6f8fa]'
+              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+              dangerouslySetInnerHTML={{ __html: behindSvg }}
+            />
+          </div>
+
+          {/* Slot 6: Midnight Desk Closing Cinema Showcase */}
+          <div data-testid="readme-preview-card6" className="space-y-4 pt-2">
+            <div
+              className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+              dangerouslySetInnerHTML={{ __html: midnightDeskSvg }}
+            />
+            <p
+              className={`text-center text-sm ${
+                isDark ? 'text-[#58a6ff]' : 'text-[#0969da]'
               }`}
             >
-              <div>
-                <p className="text-sm font-semibold font-display">
-                  0{slot.index}. {slot.title}
-                </p>
-                <p className={`mt-1 text-xs ${isDark ? 'text-[#8b949e]' : 'text-[#656d76]'}`}>
-                  {slot.requestedPart}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onSelectSection(slot.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 border transition-colors ${
-                  isDark
-                    ? 'border-[#30363d] text-[#e6edf3] hover:bg-[#21262d]'
-                    : 'border-[#d0d7de] text-[#1f2328] hover:bg-[#eaeef2]'
-                }`}
+              <a
+                href="https://github.com/SailikNanda"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:underline"
               >
-                Awaiting Pic #{slot.index}
-              </button>
-            </div>
-          ))}
+                GitHub
+              </a>{' '}
+              <span className={isDark ? 'text-[#8b949e]' : 'text-[#656d76]'}>·</span>{' '}
+              <a
+                href="https://era-ai-os.vercel.app"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:underline"
+              >
+                Website
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </section>

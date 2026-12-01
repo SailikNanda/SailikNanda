@@ -10,14 +10,24 @@ import {
 import { renderCollectorCardSvg, type CollectorCardConfig } from '../lib/renderCollectorCard';
 import { renderCityCardSvg, type CityCardConfig } from '../lib/renderCityCard';
 import { renderActivityCardSvg, type ActivityCardConfig } from '../lib/renderActivityCard';
+import { renderBehindCardSvg, type BehindCardConfig } from '../lib/renderBehindCard';
+import { renderMidnightDeskSvg, type MidnightDeskConfig } from '../lib/renderMidnightDesk';
 
 interface ExportPanelProps {
   config: CollectorCardConfig;
   cityConfig: CityCardConfig;
   activityConfig: ActivityCardConfig;
+  behindConfig: BehindCardConfig;
+  midnightDeskConfig: MidnightDeskConfig;
 }
 
-export function ExportPanel({ config, cityConfig, activityConfig }: ExportPanelProps) {
+export function ExportPanel({
+  config,
+  cityConfig,
+  activityConfig,
+  behindConfig,
+  midnightDeskConfig,
+}: ExportPanelProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const handleCopy = async (id: string, text: string) => {
@@ -42,6 +52,26 @@ export function ExportPanel({ config, cityConfig, activityConfig }: ExportPanelP
     triggerFileDownload('activity.svg', svg);
   };
 
+  const handleDownloadBehindSvg = () => {
+    const svg = renderBehindCardSvg(behindConfig);
+    triggerFileDownload('behind.svg', svg);
+  };
+
+  const handleDownloadCodingRoomGif = () => {
+    const link = document.createElement('a');
+    link.href = '/assets/custom-profile/coding-room.gif';
+    link.download = 'coding-room.gif';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const handleDownloadMidnightDeskSvg = async () => {
+    const embeddedImage = await imageUrlToDataUri(midnightDeskConfig.imageHref);
+    const svg = renderMidnightDeskSvg({ ...midnightDeskConfig, imageHref: embeddedImage });
+    triggerFileDownload('midnight-desk.svg', svg);
+  };
+
   return (
     <section className="space-y-6">
       <div>
@@ -52,15 +82,37 @@ export function ExportPanel({ config, cityConfig, activityConfig }: ExportPanelP
           Export Pure Code &amp; Push to GitHub
         </h1>
         <p className="mt-1 text-sm text-slate-400 max-w-2xl">
-          All three SVGs (<code className="font-mono text-cyan-300">collector.svg</code>,{' '}
+          All six assets (<code className="font-mono text-cyan-300">coding-room.gif</code>,{' '}
+          <code className="font-mono text-cyan-300">collector.svg</code>,{' '}
           <code className="font-mono text-cyan-300">city.svg</code>,{' '}
-          <code className="font-mono text-cyan-300">activity.svg</code>) and{' '}
+          <code className="font-mono text-cyan-300">activity.svg</code>,{' '}
+          <code className="font-mono text-cyan-300">behind.svg</code>,{' '}
+          <code className="font-mono text-amber-300">midnight-desk.svg</code>) and{' '}
           <code className="font-mono text-cyan-300">scripts/render_custom_profile.py</code> are saved inside your repository.
         </p>
       </div>
 
       {/* Direct Downloads */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="p-5 rounded-xl border border-slate-800/80 bg-[#0e111a] flex flex-col justify-between gap-4">
+          <div>
+            <h2 className="text-sm font-semibold text-white font-display">
+              05. coding-room.gif (154-Frame GIF)
+            </h2>
+            <p className="mt-1 text-xs text-slate-400">
+              Drop into <code className="font-mono text-slate-300">assets/custom-profile/coding-room.gif</code>.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleDownloadCodingRoomGif}
+            className="px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 text-xs font-semibold hover:bg-cyan-400 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 self-start"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Download coding-room.gif</span>
+          </button>
+        </div>
+
         <div className="p-5 rounded-xl border border-slate-800/80 bg-[#0e111a] flex flex-col justify-between gap-4">
           <div>
             <h2 className="text-sm font-semibold text-white font-display">
@@ -115,6 +167,44 @@ export function ExportPanel({ config, cityConfig, activityConfig }: ExportPanelP
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Download activity.svg</span>
+          </button>
+        </div>
+
+        <div className="p-5 rounded-xl border border-slate-800/80 bg-[#0e111a] flex flex-col justify-between gap-4">
+          <div>
+            <h2 className="text-sm font-semibold text-white font-display">
+              04. behind.svg (Behind the Scenes)
+            </h2>
+            <p className="mt-1 text-xs text-slate-400">
+              Drop into <code className="font-mono text-slate-300">assets/custom-profile/behind.svg</code>.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleDownloadBehindSvg}
+            className="px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 text-xs font-semibold hover:bg-cyan-400 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 self-start"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Download behind.svg</span>
+          </button>
+        </div>
+
+        <div className="p-5 rounded-xl border border-amber-500/30 bg-[#0e111a] flex flex-col justify-between gap-4">
+          <div>
+            <h2 className="text-sm font-semibold text-white font-display">
+              06. midnight-desk.svg (Closing Banner)
+            </h2>
+            <p className="mt-1 text-xs text-slate-400">
+              Drop into <code className="font-mono text-slate-300">assets/custom-profile/midnight-desk.svg</code>.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleDownloadMidnightDeskSvg}
+            className="px-4 py-2 rounded-lg bg-amber-400 text-slate-950 text-xs font-semibold hover:bg-amber-300 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 self-start"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Download midnight-desk.svg</span>
           </button>
         </div>
       </div>

@@ -4,11 +4,12 @@ export type NavSectionId =
   | 'card-3'
   | 'card-4'
   | 'card-5'
+  | 'card-6'
   | 'readme-preview'
   | 'export-push';
 
 export interface ComponentSlotMeta {
-  id: 'card-1' | 'card-2' | 'card-3' | 'card-4' | 'card-5';
+  id: 'card-1' | 'card-2' | 'card-3' | 'card-4' | 'card-5' | 'card-6';
   index: number;
   title: string;
   targetFile: string;
@@ -50,22 +51,37 @@ export const COMPONENT_SLOTS: ComponentSlotMeta[] = [
     index: 4,
     title: 'Behind the Scenes',
     targetFile: 'assets/custom-profile/behind.svg',
-    status: 'awaiting-image',
-    requestedPart: 'Behind the scenes 26-week panel with shoot/streak stats and warm gold styling.',
-    notes: 'Upload reference image #4 to match the exact cinema/gold palette, grid density, and stat typography.',
+    status: 'ready',
+    requestedPart: 'Behind the scenes 26-week panel with Days on Set, Longest Shoot, Scenes This Year, and warm cinema gold styling.',
+    notes: 'Rebuilt 100% in pure SVG code from Pic #4 using your live 26-week GitHub calendar and synced to scripts/render_custom_profile.py.',
   },
   {
     id: 'card-5',
     index: 5,
     title: 'Hey I am Sailik Nanda + Art',
-    targetFile: 'assets/custom-profile/coding-room.svg',
-    status: 'awaiting-image',
-    requestedPart: 'Intro headline "Hey I am Sailik Nanda" and the artwork banner directly beneath it.',
-    notes: 'Upload reference image #5 to recreate the intro headline layout and custom pure-code artwork below it.',
+    targetFile: 'assets/custom-profile/coding-room.gif',
+    status: 'ready',
+    requestedPart: 'Intro headline "Hey I\'m Sailik Nanda" and the original 154-frame animated coding room GIF beneath it.',
+    notes: 'Bundled locally as assets/custom-profile/coding-room.gif (190KB, 640×360, 154 frames) so it animates smoothly and never breaks on GitHub.',
+  },
+  {
+    id: 'card-6',
+    index: 6,
+    title: 'Midnight Desk Closing Banner',
+    targetFile: 'assets/custom-profile/midnight-desk.svg',
+    status: 'ready',
+    requestedPart: 'Cinema-framed Keep Coding · Keep Growing midnight developer desk showcase closing the profile.',
+    notes: 'Placed right after Behind the Scenes to bridge your cool cyan/midnight cards and warm cinema-gold card into a cohesive finale.',
   },
 ];
 
-export const README_SNIPPET = `<p align="center">
+export const README_SNIPPET = `<h1 align="center">Hey 👨‍💻 I'm Sailik Nanda</h1>
+
+<p align="center">
+  <img src="./assets/custom-profile/coding-room.gif" width="100%" alt="Animated pixel-art late-night coding room" />
+</p>
+
+<p align="center">
   <img src="./assets/custom-profile/collector.svg" width="100%" alt="Sailik Nanda Collector's Edition Profile Card" />
 </p>
 
@@ -77,6 +93,14 @@ export const README_SNIPPET = `<p align="center">
 
 <p align="center">
   <img src="./assets/custom-profile/activity.svg" width="100%" alt="Contribution Activity" />
+</p>
+
+<p align="center">
+  <img src="./assets/custom-profile/behind.svg" width="100%" alt="Behind the Scenes — 26 weeks" />
+</p>
+
+<p align="center">
+  <img src="./assets/custom-profile/midnight-desk.svg" width="100%" alt="Keep Coding. Keep Growing. — Late-night developer desk showcase" />
 </p>
 
 <p align="center">
@@ -113,8 +137,8 @@ jobs:
           git diff --cached --quiet || git commit -m "Refresh custom profile cards"
           git push`;
 
-export const GIT_PUSH_COMMANDS = `git add assets/custom-profile/collector.svg assets/custom-profile/city.svg assets/custom-profile/activity.svg scripts/render_custom_profile.py scripts/custom-profile-readme.md README.md
-git commit -m "Add pure-code Contribution Activity card"
+export const GIT_PUSH_COMMANDS = `git add assets/custom-profile/coding-room.gif assets/custom-profile/collector.svg assets/custom-profile/city.svg assets/custom-profile/activity.svg assets/custom-profile/behind.svg assets/custom-profile/midnight-desk.jpg assets/custom-profile/midnight-desk.svg scripts/render_custom_profile.py scripts/custom-profile-readme.md README.md
+git commit -m "Complete all 6 GitHub profile components with animated GIF and Midnight Desk closing banner"
 git push origin main`;
 
 export async function imageUrlToDataUri(url: string): Promise<string> {
